@@ -1,20 +1,200 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sitzplan 4.2 – Schülerfotos</title><style>
-:root{font-family:system-ui,sans-serif;color:#203044;background:#eef2f6;--blue:#245b91}*{box-sizing:border-box}body{margin:0}header{background:#19354f;color:white;padding:16px 24px}header h1{margin:0;font-size:23px}header p{margin:3px 0 0;color:#dce7f1;font-size:13px}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;padding:16px;max-width:1700px;margin:auto}.panel,.workspace{background:white;border:1px solid #dce3eb;border-radius:12px;padding:14px;min-width:0}section+section{border-top:1px solid #e4e9ef;margin-top:16px;padding-top:14px}h2{font-size:16px;margin:0 0 8px}p,small,label{font-size:13px;line-height:1.45}p{margin:6px 0 10px}small{color:#516477;display:block}button,.filebtn{border:1px solid #b9c9d8;background:#fff;color:#25445f;border-radius:6px;padding:7px 10px;font-size:13px;cursor:pointer;display:inline-block}button:hover,.filebtn:hover{background:#e8f1fa}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}input,select,textarea{font:inherit;border:1px solid #bdcad7;border-radius:5px;padding:6px;max-width:100%}textarea{width:100%;resize:vertical;font-size:13px}input[type=checkbox]{accent-color:var(--blue)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0}.row label{display:flex;align-items:center;gap:4px}.hint{background:#eff5fa;padding:8px;border-radius:6px}.status{white-space:pre-line;font-size:13px;color:#294a65;background:#edf5fa;padding:9px;border-radius:6px;margin-top:8px}.warn{color:#8b4514;background:#fff2df}.student{border:1px solid #dce3eb;border-radius:6px;padding:7px;margin:6px 0}.student .name{width:calc(100% - 35px);font-weight:600}.student .remove{float:right;padding:4px 8px}.student .row{margin:5px 0}.student .partner{width:100%;font-size:12px}.students{max-height:360px;overflow:auto}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.toolbar input{width:160px}.paperwrap{width:100%;overflow:auto;background:#dfe6ee;padding:12px;border-radius:8px}.paper{width:100%;min-width:540px;aspect-ratio:297/210;position:relative;background:white;box-shadow:0 2px 8px #0002;overflow:hidden;touch-action:none}.paper svg{display:block;width:100%;height:100%;touch-action:none;user-select:none}.desk{cursor:grab}.desk:active{cursor:grabbing}.desk.selected .outline{stroke:#2375b6;stroke-width:3}.desk text{pointer-events:none}.photo-controls{display:none}.photo-controls.visible{display:block}#preview{width:100%;max-height:150px;object-fit:contain;cursor:crosshair;background:#f0f3f6;display:none}#preview.visible{display:block}.legend{font-size:12px;color:#53677c;margin-top:9px}.seat{cursor:pointer}.seat:hover{fill:#e2eef9}.muted{color:#60748a}#seatMenu{margin-top:8px;display:none}#seatMenu.visible{display:flex}.count{margin-left:auto;font-size:12px;color:#52677b}.danger{color:#a53636}.printonly{display:none}@media(max-width:850px){main{grid-template-columns:1fr}.students{max-height:260px}}@page{size:A4 landscape;margin:0}@media print{html,body{width:297mm;height:210mm;margin:0!important;padding:0!important;background:white}header,.panel,.toolbar,.legend,#seatMenu,.print-hide{display:none!important}main,.workspace,.paperwrap{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;max-width:none!important;width:297mm!important;height:210mm!important;overflow:hidden!important;background:white!important}.paper{width:297mm!important;height:210mm!important;min-width:0!important;box-shadow:none!important;aspect-ratio:auto!important}#photoLayer{display:none!important}.desk.selected .outline{stroke:#243b50;stroke-width:1.5}.printonly{display:block}svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PaukerBude · Sitzpläne</title><style>
+:root{font-family:system-ui,sans-serif;color:#203044;background:#eef2f6;--blue:#245b91}*{box-sizing:border-box}body{margin:0}header{background:#19354f;color:white;padding:16px 24px}header h1{margin:0;font-size:23px}header p{margin:3px 0 0;color:#dce7f1;font-size:13px}main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;padding:16px;max-width:1700px;margin:auto}.panel,.workspace{background:white;border:1px solid #dce3eb;border-radius:12px;padding:14px;min-width:0}section+section{border-top:1px solid #e4e9ef;margin-top:16px;padding-top:14px}h2{font-size:16px;margin:0 0 8px}p,small,label{font-size:13px;line-height:1.45}p{margin:6px 0 10px}small{color:#516477;display:block}button,.filebtn{border:1px solid #b9c9d8;background:#fff;color:#25445f;border-radius:6px;padding:7px 10px;font-size:13px;cursor:pointer;display:inline-block}button:hover,.filebtn:hover{background:#e8f1fa}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}input,select,textarea{font:inherit;border:1px solid #bdcad7;border-radius:5px;padding:6px;max-width:100%}textarea{width:100%;resize:vertical;font-size:13px}input[type=checkbox]{accent-color:var(--blue)}.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:7px 0}.row label{display:flex;align-items:center;gap:4px}.hint{background:#eff5fa;padding:8px;border-radius:6px}.status{white-space:pre-line;font-size:13px;color:#294a65;background:#edf5fa;padding:9px;border-radius:6px;margin-top:8px}.warn{color:#8b4514;background:#fff2df}.student{border:1px solid #dce3eb;border-radius:6px;padding:7px;margin:6px 0}.student .name{width:calc(100% - 35px);font-weight:600}.student .remove{float:right;padding:4px 8px}.student .row{margin:5px 0}.student .partner{width:100%;font-size:12px}.students{max-height:360px;overflow:auto}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}.toolbar #title{width:160px}.paperwrap{width:100%;min-width:0;max-width:100%;overflow:auto;overscroll-behavior-x:contain;background:#dfe6ee;padding:12px;border-radius:8px}.paper{width:100%;min-width:0;aspect-ratio:297/210;position:relative;background:white;box-shadow:0 2px 8px #0002;overflow:hidden}.paper svg{display:block;width:100%;height:100%;user-select:none}.desk{cursor:grab}.desk:active{cursor:grabbing}.desk.selected .outline{stroke:#2375b6;stroke-width:3}.desk text{pointer-events:none}.photo-controls{display:none}.photo-controls.visible{display:block}#preview{width:100%;max-height:150px;object-fit:contain;cursor:crosshair;background:#f0f3f6;display:none}#preview.visible{display:block}.legend{font-size:12px;color:#53677c;margin-top:9px}.seat{cursor:pointer}.seat:hover{fill:#e2eef9}.muted{color:#60748a}#seatMenu{margin-top:8px;display:none}#seatMenu.visible{display:flex}.count{margin-left:auto;font-size:12px;color:#52677b}.danger{color:#a53636}.printonly{display:none}@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}.students{max-height:260px}}@page{size:A4 landscape;margin:0}@media print{html,body{width:297mm;height:210mm;margin:0!important;padding:0!important;background:white}header,.panel,.toolbar,.legend,#seatMenu,.print-hide{display:none!important}main,.workspace,.paperwrap{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;max-width:none!important;width:297mm!important;height:210mm!important;overflow:hidden!important;background:white!important}.paper{width:297mm!important;height:210mm!important;min-width:0!important;box-shadow:none!important;aspect-ratio:auto!important}#photoLayer{display:none!important}.desk.selected .outline{stroke:#243b50;stroke-width:1.5}.printonly{display:block}svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 
 .student .name{width:calc(100% - 35px)} .student small{margin-top:5px}.desk .seat{cursor:grab}.desk .outline,.desk .handle{cursor:move}.desk text{pointer-events:none}.seat.drag-target{fill:#c8e7ff!important;stroke:#2375b6;stroke-width:2}.seat.drag-source{fill:#dcebf6!important}.dragghost{pointer-events:none;position:fixed;z-index:1000;background:#19354f;color:white;padding:7px 12px;border-radius:6px;box-shadow:0 3px 12px #0003;font:600 13px system-ui;transform:translate(12px,12px)}.template-row input{flex:1;min-width:120px}.template-row select{flex:1;min-width:120px}.group-card{padding:7px;border:1px solid #dce3eb;border-radius:6px;margin:6px 0;font-size:13px;display:flex;align-items:center;gap:7px}.group-card span{flex:1}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:5px;max-height:45vh;overflow:auto;padding:6px 0}.choices label{padding:7px;border:1px solid #dce3eb;border-radius:5px;display:flex;gap:8px;align-items:center}dialog{border:1px solid #b9c9d8;border-radius:12px;padding:20px;max-width:min(620px,95vw);width:100%;color:#203044}dialog::backdrop{background:#19354f88}.pill{display:inline-block;background:#e7f2fa;border-radius:12px;padding:3px 8px;font-size:12px}.unseated{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.unseated button{cursor:grab;background:#edf5fa;touch-action:none}.pdf-tools{background:#f4f7fa;border-radius:8px;padding:9px;margin:8px 0}.pdf-tools label{font-size:12px}.toolbar{align-items:center}.toolbar button.active{background:#d9eafb;border-color:#2467a8} .subtle{font-size:12px;color:#516477}.review-label{color:#8b4514}.panel section h2{color:#19354f}.desk .handle{fill:#a6bacb}.desk:not(.selected) .handle{opacity:.55}.paper svg{overflow:hidden}@media print{dialog,.dragghost,.unseated,.desk .handle{display:none!important}.seat.drag-source,.seat.drag-target{fill:white!important;stroke:none!important}.desk.selected .outline{stroke:#243b50;stroke-width:1.5}}
 @media screen and (min-width:851px){.workspace{align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}}@media print{.workspace{position:static!important;max-height:none!important}}
 .student-photo-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.student-photo-preview{width:48px;height:48px;border:1px solid #dce3eb;border-radius:5px;object-fit:contain;background:#f4f7fa}.student-photo-empty{width:48px;height:48px;display:grid;place-items:center;border:1px dashed #b9c9d8;border-radius:5px;color:#60748a;font-size:11px;text-align:center}.student-photo-actions{display:flex;flex-wrap:wrap;gap:5px;flex:1}.student-photo-status{width:100%;margin:0;color:#a53636}.desk .portrait{pointer-events:none}.photo-toggle{display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
-</style></head><body><header><h1>Sitzplan · Raum & Klasse</h1><p>Manuelle Raumplanung · Wiederverwendbare Vorlagen · Klassenlisten · Schülerfotos · Lehrerperspektive · DIN A4 quer</p></header><main><aside class="panel">
+.student[data-gender="w"],.review-entry[data-gender="w"]{background:#ffebf3;border-color:#e8bace}
+.student[data-gender="m"],.review-entry[data-gender="m"]{background:#e5f4ff;border-color:#b6d6ef}
+#reviewDialog{max-width:min(760px,95vw);max-height:calc(100dvh - 24px);padding:clamp(12px,3vw,20px)}
+.review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;max-height:55dvh;overflow:auto;padding:3px}
+.review-entry{display:grid;gap:6px;min-width:0;padding:10px;border:1px solid #dce3eb;border-radius:6px;background:#f7f9fc}
+.review-entry h3{margin:0;font-size:14px;overflow-wrap:anywhere}
+.review-entry .row{margin:0}
+.review-entry select{min-width:0}
+.review-actions{margin-bottom:0}
+.review-actions small{flex:1 0 135px}
+#reviewNames[hidden],.review-entry button[hidden]{display:none}
+.seat:focus-visible{outline:none;stroke:#245b91;stroke-width:3}
+.seat-fixed{pointer-events:none}
+#seatLabel{font-weight:600;overflow-wrap:anywhere}
+@media print{.seat-fixed{display:none!important}}
+.layout-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.layout-choice{display:grid;gap:6px;min-width:0;padding:10px;text-align:left}
+.layout-choice svg{display:block;width:100%;height:auto;max-height:140px;background:#f4f7fa;border-radius:4px}
+.layout-choice strong{font-size:14px}
+#layoutDialog{max-width:min(660px,95vw);max-height:calc(100dvh - 24px)}
+.app-footer{max-width:1700px;margin:0 auto;padding:0 16px 14px;text-align:right;font-size:12px;color:#516477}
+@media print{.app-footer{display:none}}
+.custom-layouts{border-top:1px solid #e4e9ef;margin-top:14px;padding-top:12px}
+.custom-layouts .row :is(input,select){flex:1;min-width:120px}
+.site-header{background:#fff;color:#19354f;border-bottom:1px solid #dce3eb;padding:10px clamp(16px,4vw,48px)}
+.site-header-inner{max-width:1600px;margin:auto;min-height:50px;display:flex;align-items:center;gap:12px}
+.brand-logo-frame{display:block;width:120px;height:78px;overflow:hidden}
+.brand-logo{display:block;width:100%;height:100%;object-fit:contain}
+/* The logo uses the header padding to show more of the artwork at the same header height. */
+.brand-logo-frame:has(>.brand-logo[src="./paukerbude-logo.jpg"]){height:98px;margin-block:-10px}
+.brand-logo[src="./paukerbude-logo.jpg"]{width:191px;height:191px;transform:translate(-37px,-55px)}
+.brand-logo-frame[hidden],#overview[hidden],#editor[hidden]{display:none}
+.brand-name{font-weight:750;font-size:21px;letter-spacing:-.02em}
+#overview{display:block;width:min(100%,1240px);min-height:calc(100vh - 100px);padding:clamp(22px,6vw,72px) clamp(16px,4vw,40px)}
+.overview-heading{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:26px}
+.overview-heading h1{font-size:clamp(32px,5vw,47px);letter-spacing:-.045em;line-height:1.05;margin:0 0 8px}
+.overview-heading p{margin:0;color:#516477}
+.overview-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.overview-actions .primary{font-size:15px;font-weight:650;padding:13px 18px}
+.plan-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.plan-card{display:block;text-align:left;padding:10px;border-radius:12px;border-color:#d6e1ea;min-width:0}
+.plan-card svg{display:block;width:100%;height:auto;background:#f4f7fa;border-radius:7px}
+.plan-card strong{display:block;font-size:17px;margin:10px 4px 2px;overflow-wrap:anywhere}
+.plan-card small{margin:0 4px 3px}
+.overview-empty{margin:0;padding:24px;border:1px dashed #b9c9d8;border-radius:12px;background:#fff;color:#516477}
+.editor-heading{max-width:1700px;margin:auto;padding:16px 16px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.editor-heading h1{font-size:21px;margin:0;overflow-wrap:anywhere}
+.plan-save-form{margin:8px 0 12px}
+.plan-save-form label{display:block;font-weight:600;margin-bottom:4px}
+.plan-save-form input{flex:1;min-width:125px}
+#editor{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.editor-actions{position:fixed;inset:auto 0 0;z-index:20;background:#fff;border-top:1px solid #d6e1ea;box-shadow:0 -4px 16px #19354f12}
+.editor-actions-inner{min-height:64px;max-width:1700px;margin:auto;padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px}
+.editor-actions button{min-height:38px;white-space:nowrap}
+#saveState{margin-left:auto;font-size:12px}
+#saveState[data-dirty="true"]{font-weight:650;color:#834713}
+.mode-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid #d6e1ea;border-radius:8px;background:#eef2f6}
+.mode-switch button{min-height:32px}
+.mode-switch button[aria-pressed="true"]{background:#245b91;color:white;border-color:#245b91}
+#seatMenu{position:fixed;inset:auto;z-index:25;margin:0;padding:10px;width:max-content;max-width:min(360px,calc(100vw - 16px));max-height:calc(100dvh - 116px);overflow:auto;background:white;border:1px solid #b9c9d8;border-radius:10px;box-shadow:0 6px 20px #19354f33}
+#seatLabel{width:100%}
+.desk .handle{stroke:transparent;stroke-width:16;pointer-events:all}
+.desk :is(.seat,.outline,.handle){touch-action:none}
+.paperwrap.is-expanded .paper{width:max(620px,135%)}
+.paperwrap.is-expanded .desk :is(.seat,.outline,.handle){touch-action:auto}
+.plan-view-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.plan-view-controls button{min-height:36px}
+#planPanHint[hidden]{display:none}
+@media(max-width:480px){.plan-cards{grid-template-columns:minmax(0,1fr)}}
+@media print{.plan-view-controls{display:none!important}}
+.student-criteria{margin-top:7px}
+.student-criteria summary{cursor:pointer;font-size:13px;font-weight:650;min-height:28px;padding:4px 0}
+.student-criteria .row{margin:0}
+.student-criteria-tags{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:6px;vertical-align:middle}
+.student-criteria-tag{background:#f4f7fa;border:1px solid #c2d0de;border-radius:12px;padding:1px 6px;font-size:11px;font-weight:500}
+.review-entry input{width:100%}
+.review-actions button[hidden]{display:none}
+#rosterSection,#planWorkspace,#saveClassForm{scroll-margin:12px}
+@media(max-width:850px){
+  #editor{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .editor-actions-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px 10px calc(5px + env(safe-area-inset-bottom))}
+  #saveState{grid-column:1/-1;margin:0;text-align:right}
+  .desk .handle{stroke-width:24}
+}
+@media screen and (min-width:851px){.workspace{max-height:calc(100vh - 85px)}}
+@media print{#overview,.editor-heading,.editor-actions,#assignmentStatus{display:none!important}#editor{padding:0}}
+</style></head><body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <span id="brandLogoFrame" class="brand-logo-frame"><img id="brandLogo" class="brand-logo" src="./paukerbude-logo.jpg" alt="PaukerBude"></span>
+    <span id="brandName" class="brand-name" hidden>PaukerBude</span>
+  </div>
+</header>
+<main id="overview" aria-labelledby="overviewTitle">
+  <div class="overview-heading">
+    <div><h1 id="overviewTitle" tabindex="-1">Meine Sitzpläne</h1><p>Deine gespeicherten Klassenpläne in diesem Browser.</p></div>
+    <div class="overview-actions">
+      <button id="newPlan" class="primary">Neuer Sitzplan erstellen</button>
+      <button id="openPlanFile">Plandatei öffnen</button>
+    </div>
+  </div>
+  <div id="overviewStatus" class="status" role="status" hidden></div>
+  <p id="emptyOverview" class="overview-empty" hidden>Noch keine Sitzpläne gespeichert.</p>
+  <div id="planCards" class="plan-cards"></div>
+</main>
+<div id="editor" hidden>
+  <div class="editor-heading"><button id="backToOverview">Zurück zur Übersicht</button><h1 id="editorTitle" tabindex="-1">Sitzplan bearbeiten</h1></div>
+  <main><aside class="panel">
 <section><h2>1. Raumvorlagen</h2><p>Einzel- und Doppeltische rechts einfügen, verschieben und drehen. Vorlagen enthalten ausschließlich die Tischanordnung, keine Namen.</p><div class="row template-row"><input id="templateName" placeholder="Name der Raumvorlage" aria-label="Name der Raumvorlage"><button id="saveTemplate" class="primary">Vorlage speichern</button></div><div class="row template-row"><select id="templateList" aria-label="Gespeicherte Raumvorlagen"></select><button id="applyTemplate">Laden</button><button id="deleteTemplate" class="danger">Löschen</button></div><div class="row"><button id="exportTemplate">Vorlage als Datei</button><label class="filebtn" for="importTemplate">Vorlagendatei öffnen</label><input id="importTemplate" type="file" accept=".json,application/json" hidden></div><small>Vorlagen bleiben in diesem Browser gespeichert; zur Übertragung auf andere Geräte als Datei exportieren.</small><div id="templateStatus" class="status" hidden></div></section>
-<section><h2>2. Klassenliste</h2><div class="pdf-tools"><label class="filebtn" for="classPdf">PDF-Klassenliste öffnen</label><input id="classPdf" type="file" accept="application/pdf,.pdf" hidden><div class="row"><label>Namensreihenfolge <select id="nameOrder"><option value="auto">Automatisch / Komma</option><option value="first">Vorname Nachname</option><option value="last">Nachname Vorname</option></select></label></div><small>Text-PDFs werden lokal ausgelesen. Bei Bedarf Namensreihenfolge einstellen. Beim ersten Laden der PDF-Bibliothek ist Internet nötig. Reine Scan-PDFs werden nicht unterstützt.</small><div id="pdfStatus" class="status" hidden></div><details id="rawDetails" hidden><summary>Ausgelesenen PDF-Text ansehen</summary><textarea id="rawPdf" rows="5" readonly></textarea></details></div><textarea id="classText" rows="5" placeholder="Ein Name pro Zeile, z. B. Mia Müller oder Müller, Mia. Optional ;w oder ;m"></textarea><small>Vorschläge für Junge/Mädchen aus dem Vornamen sind unverbindlich und können falsch sein. Unbekannte oder mehrdeutige Namen bleiben offen. Bitte alle Einträge prüfen.</small><div class="row"><button id="import" class="primary">Liste übernehmen</button><button id="addStudent">+ Kind</button></div><div id="classStatus" class="status" hidden></div><small>Optional bei jedem Kind ein Porträtfoto hinzufügen. Fotos bleiben lokal und werden mit dem vollständigen Sitzplan gespeichert.</small><div id="students" class="students"></div></section>
-<section><h2>3. Wunschpartner & Gruppen</h2><p>Wähle zwei Kinder als Wunschpaar oder drei und mehr als Gruppe. Paare sollen nebeneinander sitzen; Gruppen möglichst nah beieinander.</p><div class="row"><button id="addPair">+ Wunschpaar</button><button id="addGroup">+ Gruppe</button></div><div id="connections"></div></section>
-<section><h2>4. Sitzkriterien</h2><div class="row"><label><input id="mix" type="checkbox" checked> Jungen und Mädchen möglichst gemischt</label></div><div class="row"><label><input id="quiet" type="checkbox" checked> Gesprächige / leicht ablenkbare Kinder bevorzugt an Einzel- oder Randplätze</label></div><div class="row"><label><input id="front" type="checkbox" checked> Markierte Kinder bevorzugt nach vorne</label></div><small>Wunschpaare haben Vorrang. Gruppen und weitere Kriterien werden soweit möglich berücksichtigt. Nicht erfüllte Wünsche werden angezeigt.</small><div class="row"><button id="assign" class="primary">Sitzordnung erstellen</button><button id="clearNames">Plätze leeren</button></div><div id="assignmentStatus" class="status" hidden></div></section>
-<section><h2>5. Vollständigen Sitzplan speichern</h2><div class="row"><button id="save">Plan als Datei speichern</button><label for="load" class="filebtn">Plan laden</label><input id="load" type="file" accept=".json,application/json" hidden></div><small>Die Plandatei enthält Schülerdaten einschließlich hinzugefügter Fotos. PDF-Text, Namen, Sitzkriterien und Fotos werden im Browser verarbeitet. Bitte Plandateien und Ausdrucke vertraulich aufbewahren. Raumvorlagen enthalten keine Schülerdaten oder Fotos.</small></section></aside>
-<div class="workspace"><div class="toolbar"><input id="title" value="Sitzplan" aria-label="Titel des Plans"><button id="single">+ Einzeltisch</button><button id="double">+ Doppeltisch</button><button id="rotate">↻ Drehen</button><button id="changeType">Einzel ↔ Doppel</button><button id="removeDesk" class="danger">Tisch löschen</button><button id="grid">Beispielraster</button><button id="clearDesks" class="danger">Alle Tische löschen</button><button id="mode" title="Zwischen Tischbearbeitung und Schüler verschieben wechseln">Modus: Tische</button><label class="photo-toggle"><input id="showPhotos" type="checkbox" checked> Schülerfotos anzeigen</label><button id="print" class="primary">Drucken / PDF</button><span id="count" class="count"></span></div><div class="paperwrap"><div class="paper"><svg id="plan" viewBox="0 0 1000 707.07" xmlns="http://www.w3.org/2000/svg" aria-label="Sitzplan DIN A4 quer aus Sicht der Lehrkraft, Tafel unten"><rect width="1000" height="707.07" fill="white"/><text id="planTitle" x="500" y="34" text-anchor="middle" font-size="24" font-weight="600" fill="#203044">Sitzplan</text><rect x="350" y="650" width="300" height="24" rx="3" fill="white" stroke="#5d7186"/><text x="500" y="666" font-size="13" text-anchor="middle" fill="#40576e">TAFEL / VORNE</text><g id="deskLayer"/></svg></div></div><div class="row" id="seatMenu"><span id="seatLabel"></span><select id="seatSelect"></select><button id="seatApply">Platz zuweisen / tauschen</button><button id="seatClose">Schließen</button></div><div class="legend" id="modeHint"></div><div class="print-hide" id="unseatedWrap" hidden><h2 style="margin-top:12px">Noch ohne Sitzplatz</h2><small>Namen auf einen freien oder belegten Platz ziehen.</small><div id="unseated" class="unseated"></div></div></div></main>
-<dialog id="connectionDialog"><h2 id="connectionTitle">Wunschpaar auswählen</h2><p id="connectionHint"></p><input id="connectionSearch" placeholder="Namen suchen" aria-label="Namen suchen" style="width:100%"><div id="connectionChoices" class="choices"></div><div id="connectionError" class="status warn" hidden></div><div class="row"><span id="chosenCount" class="pill"></span><button id="commitConnection" class="primary">Übernehmen</button><button id="cancelConnection">Abbrechen</button></div></dialog>
+<section id="rosterSection" tabindex="-1"><h2>2. Klassenliste</h2><div class="pdf-tools"><button id="pdfChoose" type="button">PDF-Klassenliste öffnen</button><input id="classPdf" type="file" accept="application/pdf,.pdf" hidden><div class="row"><label>Namensreihenfolge <select id="nameOrder"><option value="auto">Automatisch / Komma</option><option value="first">Vorname Nachname</option><option value="last">Nachname Vorname</option></select></label></div><small>PDFs werden im Browser ausgelesen. Bei nummerierten Listen übernimmt die App nur die Namen. Für Scans startet die Texterkennung automatisch. Bitte die Namen vor der Übernahme prüfen.</small><div id="pdfStatus" class="status" role="status" hidden></div><details id="rawDetails" hidden><summary>Ausgelesenen PDF-Text ansehen</summary><textarea id="rawPdf" rows="5" readonly></textarea></details></div><textarea id="classText" rows="5" placeholder="Ein Name pro Zeile, z. B. Mia Müller oder Müller, Mia. Optional ;w oder ;m"></textarea><small>Vorschläge für Junge/Mädchen aus dem Vornamen sind unverbindlich und können falsch sein. Unbekannte oder mehrdeutige Namen bleiben offen. Bitte alle Einträge prüfen.</small><div class="row"><button id="import" class="primary">Liste übernehmen</button><button id="addStudent">+ Kind</button><button id="reviewNames" hidden>Namensangaben prüfen</button></div><div id="classStatus" class="status" hidden></div><small>Optional bei jedem Kind ein Porträtfoto hinzufügen. Fotos bleiben lokal und werden mit dem vollständigen Sitzplan gespeichert.</small><div id="students" class="students"></div></section>
+<section><h2>3. Wunschpartner & Gruppen</h2><p>Wähle zwei Kinder als Wunschpaar oder drei und mehr als Gruppe. Paare sollen nebeneinander sitzen, Gruppen möglichst nah beieinander. Mit „Nicht nebeneinander“ schließt du Nachbarplätze für zwei Kinder aus.</p><div class="row"><button id="addPair">+ Wunschpaar</button><button id="addGroup">+ Gruppe</button><button id="addSeparation">Nicht nebeneinander</button></div><div id="connections"></div></section>
+<section><h2>4. Sitzkriterien</h2><div class="row"><label><input id="mix" type="checkbox" checked> Jungen und Mädchen möglichst gemischt</label></div><div class="row"><label><input id="quiet" type="checkbox" checked> Gesprächige / leicht ablenkbare Kinder bevorzugt an Einzel- oder Randplätze</label></div><div class="row"><label><input id="front" type="checkbox" checked> Markierte Kinder bevorzugt nach vorne</label></div><small>Trennregeln sind verbindlich. Danach haben Wunschpaare Vorrang. Nicht erfüllte Wünsche werden angezeigt.</small><div class="row"><button id="clearNames" title="Nur Plätze ohne Fixierung leeren">Plätze leeren</button></div></section>
+<section>
+  <h2>5. Sitzplan speichern</h2>
+  <form id="saveClassForm" class="plan-save-form">
+    <label for="className">Klassenname</label>
+    <div class="row">
+      <input id="className" maxlength="80" placeholder="z. B. Klasse 8b" required>
+      <button id="saveClassPlan" class="primary" type="submit">In Übersicht speichern</button>
+    </div>
+  </form>
+  <div id="classPlanStatus" class="status" role="status" hidden></div>
+  <div class="row"><button id="save">Plan als Datei speichern</button><button id="loadEditorPlan">Plandatei öffnen</button></div>
+  <small>Klassenpläne enthalten Schülerdaten und gegebenenfalls Fotos. Bitte Plandateien und Ausdrucke vertraulich aufbewahren.</small>
+</section></aside>
+<div class="workspace" id="planWorkspace" tabindex="-1"><div class="toolbar"><input id="title" value="Sitzplan" aria-label="Titel des Plans"><button id="single">+ Einzeltisch</button><button id="double">+ Doppeltisch</button><button id="rotate" title="Ausgewählten Tisch um 15° drehen">↻ 15° drehen</button><button id="changeType">Einzel ↔ Doppel</button><button id="removeDesk" class="danger">Tisch löschen</button><button id="grid">Vorlage</button><button id="clearDesks" class="danger">Alle Tische löschen</button><div class="mode-switch" role="group" aria-label="Bearbeitungsmodus"><button id="modeTables" aria-pressed="true">Tische bearbeiten</button><button id="modeStudents" aria-pressed="false">Sitzplätze bearbeiten</button></div><label class="photo-toggle"><input id="showPhotos" type="checkbox" checked> Schülerfotos anzeigen</label><button id="print" class="primary">Drucken / PDF</button><span id="count" class="count"></span></div><div class="legend" id="modeHint"></div><div id="assignmentStatus" class="status" role="status" hidden></div><div class="plan-view-controls">
+<button id="planZoom" aria-controls="planViewport" aria-pressed="false">Plan vergrößern</button>
+<small id="planPanHint" hidden>Seitlich wischen, um den vergrößerten Plan zu verschieben. Zum Ziehen von Tischen und Namen auf dem Handy wieder den ganzen Plan anzeigen.</small>
+</div><div class="paperwrap" id="planViewport" role="region" aria-label="Sitzplanansicht" tabindex="0"><div class="paper"><svg id="plan" viewBox="0 0 1000 707.07" xmlns="http://www.w3.org/2000/svg" aria-label="Sitzplan DIN A4 quer aus Sicht der Lehrkraft, Tafel unten"><rect width="1000" height="707.07" fill="white"/><text id="planTitle" x="500" y="34" text-anchor="middle" font-size="24" font-weight="600" fill="#203044">Sitzplan</text><rect x="350" y="650" width="300" height="24" rx="3" fill="white" stroke="#5d7186"/><text x="500" y="666" font-size="13" text-anchor="middle" fill="#40576e">TAFEL / VORNE</text><g id="deskLayer"/></svg></div></div><div class="print-hide" id="unseatedWrap" hidden><h2 style="margin-top:12px">Noch ohne Sitzplatz</h2><small>Namen auf einen freien oder belegten Platz ziehen.</small><div id="unseated" class="unseated"></div></div></div></main>
+<nav class="editor-actions" id="editorActions" aria-label="Sitzplan-Aktionen"><div class="editor-actions-inner">
+  <button id="jumpRoster">Zur Klassenliste</button>
+  <button id="jumpPlan">Zum Plan</button>
+  <small id="saveState" role="status"></small>
+  <button id="assign" class="primary">Sitzordnung erstellen</button>
+  <button id="quickSave">Speichern</button>
+</div></nav>
+<div class="row" id="seatMenu" popover="manual" role="group" aria-labelledby="seatLabel">
+  <span id="seatLabel"></span>
+  <select id="seatSelect" aria-label="Kind am ausgewählten Platz"></select>
+  <button id="seatApply">Platz zuweisen / tauschen</button>
+  <button id="seatFix" aria-pressed="false">Platz fixieren</button>
+  <button id="seatRotate">↻ Tisch um 15° drehen</button>
+  <button id="seatClose">Schließen</button>
+</div>
+</div><input id="load" type="file" accept=".json,application/json" hidden><footer class="app-footer">Copyright Daniel Schäfer 2026</footer>
+<dialog id="connectionDialog" aria-labelledby="connectionTitle"><h2 id="connectionTitle">Wunschpaar auswählen</h2><p id="connectionHint"></p><input id="connectionSearch" placeholder="Namen suchen" aria-label="Namen suchen" style="width:100%"><div id="connectionChoices" class="choices"></div><div id="connectionError" class="status warn" hidden></div><div class="row"><span id="chosenCount" class="pill"></span><button id="commitConnection" class="primary">Übernehmen</button><button id="cancelConnection">Abbrechen</button></div></dialog>
+<dialog id="reviewDialog" aria-labelledby="reviewTitle" aria-describedby="reviewHint reviewPdfInfo">
+  <h2 id="reviewTitle" tabindex="-1" autofocus>Namensangaben bestätigen</h2>
+  <p id="reviewHint">Prüfe die vorgeschlagenen Zuordnungen. Unklare Angaben können offen bleiben.</p>
+  <div id="reviewPdfInfo" class="status" role="status" hidden></div>
+  <div id="reviewList" class="review-list"></div>
+  <div class="row review-actions">
+    <small id="reviewCount" role="status"></small>
+    <button id="addReviewName" hidden>+ Name</button>
+    <button id="confirmAllNames" class="primary">Alle bestätigen</button>
+    <button id="closeReview">Schließen</button>
+  </div>
+</dialog>
+<dialog id="layoutDialog" aria-labelledby="layoutTitle">
+  <h2 id="layoutTitle" tabindex="-1" autofocus>Sitzordnung als Vorlage</h2>
+  <p>Die Standardvorlagen bieten 30 Plätze. Die Tafel liegt jeweils unten.</p>
+  <div id="layoutChoices" class="layout-choices"></div>
+  <section class="custom-layouts" aria-labelledby="customLayoutsTitle">
+    <h2 id="customLayoutsTitle">Eigene Vorlagen</h2>
+    <form class="row" id="saveLayoutForm">
+      <input id="layoutTemplateName" placeholder="Name der neuen Vorlage" aria-label="Name der neuen Vorlage">
+      <button id="saveLayout" type="submit" class="primary">Anordnung als Vorlage speichern</button>
+    </form>
+    <div class="row">
+      <select id="customLayoutList" aria-label="Eigene Vorlagen"></select>
+      <button id="loadCustomLayout">Laden</button>
+    </div>
+    <small>Gespeichert wird nur die Tischanordnung in diesem Browser.</small>
+    <div id="layoutTemplateStatus" class="status" role="status" hidden></div>
+  </section>
+  <div class="row"><button id="closeLayouts">Schließen</button></div>
+</dialog>
 <script>
-'use strict';const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';let desks=[],students=[],selected=null,seatTarget=null,connections=[],editMode="tables",nextId=1,drag=null,lastTap=null;const uid=()=>String(nextId++);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const esc=s=>String(s??'');function svg(tag,attrs={},text){let el=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el}function status(id,msg,warn=false){const e=$(id);e.hidden=!msg;e.textContent=msg;e.classList.toggle('warn',warn)}function newDesk(n,x,y){return {id:uid(),n,x,y,angle:0,occupants:Array(n).fill(null)}}function dimensions(d){let z=clamp(Number(d.scale)||1,.25,1.4);return [(d.n===2?140:70)*z,70*z]}function within(d){const [w,h]=dimensions(d),a=d.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a),sw=w/d.n;let boxes=[[-w/2,-h/2,w/2,h/2],[-12,h/2+2,12,h/2+7]];for(let i=0;i<d.n;i++){let x=-w/2+i*sw+sw*.24;boxes.push([x,-h/2-3-Math.max(7,h*.20),x+sw*.52,-h/2-3])}let points=boxes.flatMap(([l,t,r,b])=>[[l,t],[l,b],[r,t],[r,b]]).map(([x,y])=>[x*c-y*s,x*s+y*c]);let xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);d.x=clamp(d.x,25-Math.min(...xs),975-Math.max(...xs));d.y=clamp(d.y,58-Math.min(...ys),638-Math.max(...ys))}function nameOf(id){return students.find(s=>s.id===id)?.name||''}function draw(){const l=$('deskLayer');l.replaceChildren();$('planTitle').textContent=$('title').value||'Sitzplan';for(const d of desks){const [w,h]=dimensions(d),g=svg('g',{class:'desk'+(d.id===selected?' selected':''),transform:`translate(${d.x} ${d.y}) rotate(${d.angle})`,'data-id':d.id});for(let i=0;i<d.n;i++){let sw=w/d.n;g.append(svg('rect',{x:-w/2+i*sw+sw*.24,y:-h/2-3-Math.max(7,h*.20),width:sw*.52,height:Math.max(7,h*.20),rx:3,fill:'white',stroke:'#8c9cab','stroke-width':1,'pointer-events':'none'}))}g.append(svg('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:4,fill:'white',stroke:'#243b50','stroke-width':1.5,class:'outline'}));for(let i=0;i<d.n;i++){const sw=w/d.n,x=-w/2+i*sw;g.append(svg('rect',{x:x+2,y:-h/2+2,width:sw-4,height:h-4,rx:3,fill:'white',class:'seat','data-seat':i}));if(i)g.append(svg('line',{x1:x,y1:-h/2,x2:x,y2:h/2,stroke:'#243b50','stroke-width':1}));let student=students.find(s=>s.id===d.occupants[i]),name=student?.name||'';if(student?.photo&&$('showPhotos').checked){drawPortrait(g,d,student,x+sw/2,sw,h)}else if(name){let words=name.split(/\s+/),lines=[name];if(name.length>11&&words.length>1){let mid=Math.ceil(words.length/2);lines=[words.slice(0,mid).join(' '),words.slice(mid).join(' ')]}const t=svg('text',{x:x+sw/2,y:lines.length===1?4:-3,transform:`rotate(${-d.angle} ${x+sw/2} 0)`,'text-anchor':'middle','font-size':Math.min(14,Math.max(7,(sw-8)/(Math.max(...lines.map(a=>a.length))*.57))),fill:'#203044','font-weight':'500'});lines.forEach((s,j)=>t.append(svg('tspan',{x:x+sw/2,dy:j?15:0},s)));g.append(t)}else{g.append(svg('text',{x:x+sw/2,y:4,transform:`rotate(${-d.angle} ${x+sw/2} 0)`,'text-anchor':'middle','font-size':12,fill:'#b1bdc8'},'–'))}}g.append(svg('rect',{x:-12,y:h/2+2,width:24,height:5,rx:2,class:'handle','data-handle':'1'}));l.append(g)}renderUnseated();let seats=desks.reduce((a,d)=>a+d.n,0);$('count').textContent=`${desks.length} Tische · ${seats} Plätze · ${students.length} Kinder`;$('rotate').disabled=$('changeType').disabled=$('removeDesk').disabled=!desks.some(d=>d.id===selected)}function drawPortrait(g,d,student,cx,sw,h){
+'use strict';const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';let desks=[],students=[],selected=null,seatTarget=null,connections=[],editMode="tables",nextId=1,drag=null,lastTap=null;const uid=()=>String(nextId++);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const esc=s=>String(s??'');function svg(tag,attrs={},text){let el=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el}function status(id,msg,warn=false){const e=$(id);e.hidden=!msg;e.textContent=msg;e.classList.toggle('warn',warn)}function newDesk(n,x,y){return {id:uid(),n,x,y,angle:0,occupants:Array(n).fill(null),fixed:Array(n).fill(false)}}function dimensions(d){let z=clamp(Number(d.scale)||1,.25,1.4);return [(d.n===2?140:70)*z,70*z]}function within(d){const [w,h]=dimensions(d),a=d.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a),sw=w/d.n;let boxes=[[-w/2,-h/2,w/2,h/2],[-26,h/2+2,26,h/2+17]];for(let i=0;i<d.n;i++){let x=-w/2+i*sw+sw*.24;boxes.push([x,-h/2-3-Math.max(7,h*.20),x+sw*.52,-h/2-3])}let points=boxes.flatMap(([l,t,r,b])=>[[l,t],[l,b],[r,t],[r,b]]).map(([x,y])=>[x*c-y*s,x*s+y*c]);let xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);d.x=clamp(d.x,25-Math.min(...xs),975-Math.max(...xs));d.y=clamp(d.y,58-Math.min(...ys),638-Math.max(...ys))}function nameOf(id){return students.find(s=>s.id===id)?.name||''}function draw(){scheduleSaveState();const l=$('deskLayer');l.replaceChildren();$('planTitle').textContent=$('title').value||'Sitzplan';for(const d of desks){const [w,h]=dimensions(d),g=svg('g',{class:'desk'+(d.id===selected?' selected':''),transform:`translate(${d.x} ${d.y}) rotate(${d.angle})`,'data-id':d.id});for(let i=0;i<d.n;i++){let sw=w/d.n;g.append(svg('rect',{x:-w/2+i*sw+sw*.24,y:-h/2-3-Math.max(7,h*.20),width:sw*.52,height:Math.max(7,h*.20),rx:3,fill:'white',stroke:'#8c9cab','stroke-width':1,'pointer-events':'none'}))}g.append(svg('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:4,fill:'white',stroke:'#243b50','stroke-width':1.5,class:'outline'}));for(let i=0;i<d.n;i++){const sw=w/d.n,x=-w/2+i*sw;
+ const nameAtSeat=nameOf(d.occupants[i])||'frei';
+ g.append(svg('rect',{x:x+2,y:-h/2+2,width:sw-4,height:h-4,rx:3,fill:'white',class:'seat','data-seat':i,tabindex:0,role:'button','aria-label':`Platz ${i+1}, ${nameAtSeat}${d.fixed[i]?', fixiert':''}`}));
+ if(d.fixed[i])drawSeatLock(g,x+sw,-h/2,sw,h);if(i)g.append(svg('line',{x1:x,y1:-h/2,x2:x,y2:h/2,stroke:'#243b50','stroke-width':1}));let student=students.find(s=>s.id===d.occupants[i]),name=student?.name||'';if(student?.photo&&$('showPhotos').checked){drawPortrait(g,d,student,x+sw/2,sw,h)}else if(name){let words=name.split(/\s+/),lines=[name];if(name.length>11&&words.length>1){let mid=Math.ceil(words.length/2);lines=[words.slice(0,mid).join(' '),words.slice(mid).join(' ')]}const t=svg('text',{x:x+sw/2,y:lines.length===1?4:-3,transform:`rotate(${-d.angle} ${x+sw/2} 0)`,'text-anchor':'middle','font-size':Math.min(14,Math.max(7,(sw-8)/(Math.max(...lines.map(a=>a.length))*.57))),fill:'#203044','font-weight':'500'});lines.forEach((s,j)=>t.append(svg('tspan',{x:x+sw/2,dy:j?15:0},s)));g.append(t)}else{g.append(svg('text',{x:x+sw/2,y:4,transform:`rotate(${-d.angle} ${x+sw/2} 0)`,'text-anchor':'middle','font-size':12,fill:'#b1bdc8'},'–'))}}g.append(svg('rect',{x:-26,y:h/2+2,width:52,height:15,rx:4,class:'handle','data-handle':'1'}));l.append(g)}renderUnseated();let seats=desks.reduce((a,d)=>a+d.n,0);$('count').textContent=`${desks.length} Tische · ${seats} Plätze · ${students.length} Kinder`;$('rotate').disabled=$('changeType').disabled=$('removeDesk').disabled=!desks.some(d=>d.id===selected)}function drawSeatLock(group,right,top,width,height){
+ const size=Math.min(16,width*.28,height*.28);
+ const mark=svg('g',{class:'seat-fixed',transform:`translate(${right-size-3} ${top+3}) scale(${size/16})`,'aria-hidden':'true'});
+ mark.append(svg('rect',{width:16,height:16,rx:3,fill:'#245b91'}));
+ mark.append(svg('path',{d:'M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7',fill:'none',stroke:'#fff','stroke-width':1.4}));
+ mark.append(svg('rect',{x:4,y:7,width:8,height:6,rx:1,fill:'#fff'}));
+ group.append(mark);
+}
+function drawPortrait(g,d,student,cx,sw,h){
  const name=student.name.trim();let lines=[name];if(name.length>11&&/\s/.test(name)){const words=name.split(/\s+/);let best=1;for(let i=1;i<words.length;i++)if(Math.max(words.slice(0,i).join(' ').length,words.slice(i).join(' ').length)<Math.max(words.slice(0,best).join(' ').length,words.slice(best).join(' ').length))best=i;lines=[words.slice(0,best).join(' '),words.slice(best).join(' ')]}
  const group=svg('g',{transform:`rotate(${-d.angle} ${cx} 0)`,'pointer-events':'none',class:'portrait'});
  const size=Math.min(sw,h)*(name?(lines.length===1?.65:.55):.78);
@@ -24,18 +204,384 @@
  g.append(group);
 }
 $('showPhotos').onchange=draw;
-function addDesk(n){let d=newDesk(n,500,350);for(let j=0;j<90;j++){let x=100+(j%5)*195,y=590-Math.floor(j/5)*105;if(y<110)break;if(!desks.some(a=>Math.abs(a.x-x)<155&&Math.abs(a.y-y)<100)){d.x=x;d.y=y;break}}within(d);desks.push(d);selected=d.id;draw()}function grid(){if(desks.length&&!confirm('Bestehende Tische und Platzzuweisungen ersetzen?'))return;desks=[];for(let y of [150,260,370,480,590])for(let x of [180,500,820])desks.push(newDesk(2,x,y));selected=null;draw()}function point(e){let p=$('plan').createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($('plan').getScreenCTM().inverse())}const plan=$('plan');let ghost=null,dropSeat=null;
-function setMode(m){editMode=m;$('mode').textContent=m==='tables'?'Modus: Tische':'Modus: Schüler';$('mode').classList.toggle('active',m==='students');$('modeHint').textContent=m==='tables'?'Tische an der Fläche oder am kleinen Griff verschieben. Namen lassen sich jederzeit direkt auf einen anderen Platz ziehen. Doppelklick auf einen Platz öffnet die manuelle Zuweisung.':'Namen auf andere Plätze ziehen. Bei belegtem Ziel werden die beiden Kinder getauscht. Tische am kleinen Griff verschieben. Doppelklick öffnet die manuelle Zuweisung.';}
+function addDesk(n){closeSeat();let d=newDesk(n,500,350);for(let j=0;j<90;j++){let x=100+(j%5)*195,y=590-Math.floor(j/5)*105;if(y<110)break;if(!desks.some(a=>Math.abs(a.x-x)<155&&Math.abs(a.y-y)<100)){d.x=x;d.y=y;break}}within(d);desks.push(d);selected=d.id;draw()}function straightRows(){
+ return [180,350,520].flatMap(y=>[200,350,500,650,800].map(x=>({n:2,x,y,angle:0,scale:.92})));
+}
+function splitRows(tilt){
+ return [180,350,520].flatMap(y=>[310,690].flatMap((center,side)=>{
+   const angle=side===0?-tilt:tilt;
+   const a=angle*Math.PI/180;
+   const tables=side===0?[[2,-99],[2,33],[1,132]]:[[1,-132],[2,-33],[2,99]];
+   return tables.map(([n,offset])=>({n,x:center+offset*Math.cos(a),y:y+offset*Math.sin(a),angle,scale:.84}));
+ }));
+}
+function lGroups(cooperative){
+ const scale=.72;
+ const seatWidth=70*scale;
+ const groups=[];
+ function addGroup(x,y,side,angle,shortArm){
+   const tilt=angle*Math.PI/180;
+   function addTable(n,dx,dy,facing){
+     groups.push({
+       n,scale,
+       x:x+dx*Math.cos(tilt)-dy*Math.sin(tilt),
+       y:y+dx*Math.sin(tilt)+dy*Math.cos(tilt),
+       angle:(angle+facing+360)%360
+     });
+   }
+   const end=side*seatWidth*1.53;
+   if(cooperative){
+     addTable(1,end-side*seatWidth/2,0,0);
+     addTable(1,end+side*seatWidth/2,0,180);
+   }else{
+     addTable(2,end,0,0);
+   }
+   addTable(shortArm?1:2,0,seatWidth*(shortArm?.72:.6),side===1?270:90);
+ }
+ for(const y of [125,305,485]){
+   addGroup(143,y,1,0,false);
+   addGroup(857,y,-1,0,false);
+ }
+ for(const y of [200,380])addGroup(454,y,1,30,true);
+ return groups;
+}
+function outerHorseshoe(){
+ const scale=.84;
+ const back=[230,365,500,635,770].map(x=>({n:2,x,y:130,angle:0,scale}));
+ const arms=[140,860].flatMap((x,side)=>[220,360,500].map(y=>({n:2,x,y,angle:side===0?270:90,scale})));
+ return [...back,...arms];
+}
+function horseshoe(){
+ const inner=[235,765].flatMap(x=>[220,360].map(y=>({n:2,x,y,angle:0,scale:.84})));
+ return [...outerHorseshoe(),...inner];
+}
+function doubleHorseshoe(){
+ const outer=outerHorseshoe();
+ const scale=.72;
+ const back=[445,555].map(x=>({n:2,x,y:342,angle:0,scale}));
+ const arms=[366,634].map((x,side)=>({n:2,x,y:417,angle:side===0?270:90,scale}));
+ return [...outer,...back,...arms];
+}
+function horseshoeWithInnerRows(){
+ const rear=[390,500,610].map(x=>({n:2,x,y:130,angle:0,scale:.72}));
+ const corners=[
+   {n:2,x:262,y:210,angle:315,scale:.84},
+   {n:2,x:738,y:210,angle:45,scale:.84}
+ ];
+ const arms=[180,820].flatMap((x,side)=>[335,465].map(y=>({n:2,x,y,angle:side===0?270:90,scale:.84})));
+ const inner=[320,455].flatMap(y=>[390,500,610].map(x=>({n:2,x,y,angle:0,scale:.72})));
+ return [...rear,...corners,...arms,...inner];
+}
+const presetLayouts=[
+ {name:'Frontal ohne Mittelgang',detail:'3 Reihen mit je 10 Plätzen',desks:straightRows()},
+ {name:'Frontal mit Mittelgang',detail:'3 Reihen mit je 5 Plätzen pro Seite',desks:splitRows(0)},
+ {name:'Schräg zur Tafel',detail:'3 Reihen mit Mittelgang, um 15° eingedreht',desks:splitRows(15)},
+ {name:'U-Form',detail:'10 hinten, je 6 seitlich, 8 an vier Doppeltischen innen',desks:horseshoe()},
+ {name:'L-Gruppen · klassisch',detail:'8 L-Gruppen mit Plätzen an den Außenseiten',desks:lGroups(false)},
+ {name:'L-Gruppen · kooperativ',detail:'8 L-Gruppen mit einander zugewandten Plätzen',desks:lGroups(true)},
+ {name:'Doppelte U-Form',detail:'22 Plätze außen und 8 im inneren U',desks:doubleHorseshoe()},
+ {name:'U-Form mit zwei Innenreihen',detail:'Schräge Ecken und 2 Innenreihen mit je 6 Plätzen',desks:horseshoeWithInnerRows()}
+];
+function replaceDeskLayout(layout){
+ if(desks.length&&!confirm('Bestehende Tische, Platzzuweisungen und Fixierungen durch die Vorlage ersetzen?'))return false;
+ desks=layout.map(({n,x,y,angle,scale})=>({...newDesk(n,x,y),angle,scale}));
+ desks.forEach(within);
+ selected=null;
+ closeSeat();
+ setMode('tables');
+ draw();
+ status('assignmentStatus','');
+ return true;
+}
+function layoutPreview(layout){
+ const preview=svg('svg',{viewBox:'0 0 1000 707','aria-hidden':'true'});
+   preview.append(svg('rect',{x:350,y:650,width:300,height:24,rx:3,fill:'#245b91'}));
+   for(const desk of layout){
+     const [w,h]=dimensions(desk);
+     const group=svg('g',{transform:`translate(${desk.x} ${desk.y}) rotate(${desk.angle})`});
+     const seatWidth=w/desk.n;
+     const chairDepth=Math.max(7,h*.20);
+     for(let i=0;i<desk.n;i++){
+       group.append(svg('rect',{
+         x:-w/2+(i+.24)*seatWidth,y:-h/2-3-chairDepth,width:seatWidth*.52,height:chairDepth,
+         rx:3,fill:'white',stroke:'#6f8aa2','stroke-width':4
+       }));
+     }
+     group.append(svg('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:4,fill:'#d9eafb',stroke:'#45657f','stroke-width':6}));
+     if(desk.n===2)group.append(svg('path',{d:`M0 ${-h/2} V${h/2}`,stroke:'#45657f','stroke-width':5}));
+     preview.append(group);
+   }
+ return preview;
+}
+function openLayouts(){
+ $('saveLayout').disabled=!desks.length;
+ status('layoutTemplateStatus','');
+ const choices=$('layoutChoices');
+ choices.replaceChildren();
+ for(const preset of presetLayouts){
+   const button=document.createElement('button');
+   button.type='button';
+   button.className='layout-choice';
+   const preview=layoutPreview(preset.desks);
+   const name=document.createElement('strong');
+   name.textContent=preset.name;
+   const detail=document.createElement('small');
+   detail.textContent=preset.detail;
+   button.append(preview,name,detail);
+   button.onclick=()=>{if(replaceDeskLayout(preset.desks))$('layoutDialog').close();};
+   choices.append(button);
+ }
+ $('layoutDialog').showModal();
+}
+$('closeLayouts').onclick=()=>$('layoutDialog').close();
+function point(e){let p=$('plan').createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($('plan').getScreenCTM().inverse())}const plan=$('plan');let ghost=null,dropSeat=null;
+function setMode(mode){
+ editMode=mode;
+ const arrangingTables=mode==='tables';
+ $('modeTables').setAttribute('aria-pressed',String(arrangingTables));
+ $('modeStudents').setAttribute('aria-pressed',String(!arrangingTables));
+ $('modeHint').textContent=arrangingTables
+   ?'Tisch auswählen und mit „15° drehen“ ausrichten. Am kleinen Griff verschieben. Doppelklick auf einen Platz öffnet seine Optionen.'
+   :'Platz anklicken, um ihn zu fixieren oder den Tisch zu drehen. Namen zum Tauschen ziehen. Tische am kleinen Griff verschieben.';
+}
 function seatAt(x,y){let e=document.elementFromPoint(x,y),g=e?.closest('.desk');if(!g||e.dataset.seat===undefined)return null;let d=desks.find(d=>d.id===g.dataset.id);return d?{d,i:Number(e.dataset.seat),el:e}:null}
 function startStudent(id,source,e){drag={kind:'student',id,source,startX:e.clientX,startY:e.clientY,moved:false};e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}}
-function finishStudent(target){if(!drag||drag.kind!=='student'||!target)return;let {id,source}=drag;if(source&&source.d===target.d&&source.i===target.i)return;let old=target.d.occupants[target.i];for(let d of desks)for(let i=0;i<d.n;i++)if(d.occupants[i]===id)d.occupants[i]=null;if(source)source.d.occupants[source.i]=old||null;target.d.occupants[target.i]=id;draw();reportAssignments('Manuell geändert. ');}
-plan.addEventListener('pointerdown',e=>{if(e.button!==0)return;let g=e.target.closest('.desk');if(!g){selected=null;draw();return}let d=desks.find(d=>d.id===g.dataset.id),p=point(e),i=e.target.dataset.seat===undefined?null:Number(e.target.dataset.seat);selected=d.id;if(i!==null&&d.occupants[i]){startStudent(d.occupants[i],{d,i},e);return}if(editMode==='students'&&i!==null){drag={kind:'tap',d,i,startX:e.clientX,startY:e.clientY};plan.setPointerCapture(e.pointerId);return}drag={kind:'desk',d,dx:p.x-d.x,dy:p.y-d.y,startX:e.clientX,startY:e.clientY,moved:false,seat:i};plan.setPointerCapture(e.pointerId);draw()});
-window.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>4)drag.moved=true;if(!drag.moved)return;if(drag.kind==='desk'){let p=point(e);drag.d.x=p.x-drag.dx;drag.d.y=p.y-drag.dy;within(drag.d);draw();}else if(drag.kind==='student'){if(!ghost){ghost=document.createElement('div');ghost.className='dragghost';ghost.textContent=nameOf(drag.id);document.body.append(ghost);if(drag.source){let el=plan.querySelector(`[data-id="${drag.source.d.id}"] [data-seat="${drag.source.i}"]`);el?.classList.add('drag-source')}}ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';dropSeat?.el.classList.remove('drag-target');dropSeat=seatAt(e.clientX,e.clientY);dropSeat?.el.classList.add('drag-target')}});
+function assignedSeat(id){
+ if(!id)return null;
+ const desk=desks.find(d=>d.occupants.includes(id));
+ return desk?{d:desk,i:desk.occupants.indexOf(id)}:null;
+}
+function assignSeat(id,target){
+ const old=target.d.occupants[target.i];
+ if(old===id || target.d.fixed[target.i])return false;
+ const source=assignedSeat(id);
+ if(source?.d.fixed[source.i])return false;
+ const previous=separationConflicts();
+ if(source)source.d.occupants[source.i]=old;
+ target.d.occupants[target.i]=id;
+ const conflicts=newSeparationConflicts(previous);
+ if(conflicts.length){
+   if(source)source.d.occupants[source.i]=id;
+   target.d.occupants[target.i]=old;
+   status('assignmentStatus','Zuweisung wegen Trennregel nicht möglich: '+describeRules(conflicts),true);
+   return false;
+ }
+ closeSeat();
+ draw();
+ reportAssignments('Manuell geändert. ');
+ return true;
+}
+const planViewport=$('planViewport');
+function setPlanZoom(expanded){
+ planViewport.classList.toggle('is-expanded',expanded);
+ if(!expanded)planViewport.scrollLeft=0;
+ const button=$('planZoom');
+ button.textContent=expanded?'Ganzen Plan anzeigen':'Plan vergrößern';
+ button.setAttribute('aria-pressed',String(expanded));
+ $('planPanHint').hidden=!expanded;
+}
+$('planZoom').onclick=()=>{
+ closeSeat();
+ setPlanZoom(!planViewport.classList.contains('is-expanded'));
+};
+plan.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;
+ const g=e.target.closest('.desk');
+ if(!g){selected=null;closeSeat();draw();return;}
+ const d=desks.find(d=>d.id===g.dataset.id);
+ const i=e.target.dataset.seat===undefined?null:Number(e.target.dataset.seat);
+ selected=d.id;
+ if(e.pointerType==='touch'&&planViewport.classList.contains('is-expanded')){
+   drag={kind:'tap',d,i,startX:e.clientX,startY:e.clientY};
+   return;
+ }
+ if(i!==null&&d.occupants[i]&&!d.fixed[i]){
+   startStudent(d.occupants[i],{d,i},e);
+   return;
+ }
+ if(i!==null&&(editMode==='students'||d.fixed[i])){
+   drag={kind:'tap',d,i,startX:e.clientX,startY:e.clientY};
+ }else{
+   const p=point(e);
+   drag={kind:'desk',d,dx:p.x-d.x,dy:p.y-d.y,startX:e.clientX,startY:e.clientY,moved:false,seat:i,origin:{x:d.x,y:d.y},conflicts:separationConflicts()};
+   closeSeat();
+   draw();
+ }
+ plan.setPointerCapture(e.pointerId);
+});
+plan.addEventListener('keydown',e=>{
+ if(!['Enter',' '].includes(e.key)||e.target.dataset.seat===undefined)return;
+ e.preventDefault();
+ openSeat(e.target.closest('.desk').dataset.id,Number(e.target.dataset.seat));
+ $('seatFix').disabled?$('seatSelect').focus():$('seatFix').focus();
+});
+window.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>4)drag.moved=true;if(!drag.moved)return;if(drag.kind==='desk'){let p=point(e);drag.d.x=p.x-drag.dx;drag.d.y=p.y-drag.dy;within(drag.d);draw();}else if(drag.kind==='student'){if(!ghost){ghost=document.createElement('div');ghost.className='dragghost';ghost.textContent=nameOf(drag.id);document.body.append(ghost);if(drag.source){let el=plan.querySelector(`[data-id="${drag.source.d.id}"] [data-seat="${drag.source.i}"]`);el?.classList.add('drag-source')}}ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';dropSeat?.el.classList.remove('drag-target');dropSeat=seatAt(e.clientX,e.clientY);if(dropSeat?.d.fixed[dropSeat.i])dropSeat=null;dropSeat?.el.classList.add('drag-target')}});
 function cleanupDrag(){ghost?.remove();ghost=null;dropSeat?.el.classList.remove('drag-target');dropSeat=null;plan.querySelectorAll('.drag-source').forEach(e=>e.classList.remove('drag-source'));drag=null;}
-window.addEventListener('pointerup',e=>{if(!drag)return;let {kind,moved}=drag;if(kind==='student'&&moved)finishStudent(seatAt(e.clientX,e.clientY));else if(!moved){let d=kind==='student'?drag.source?.d:drag.d,i=kind==='student'?drag.source?.i:kind==='tap'?drag.i:drag.seat;if(d&&i!=null){let key=d.id+':'+i,now=Date.now();if(lastTap?.key===key&&now-lastTap.time<650){openSeat(d.id,i);lastTap=null}else lastTap={key,time:now}}}cleanupDrag();});window.addEventListener('pointercancel',cleanupDrag);
+window.addEventListener('pointerup',e=>{
+ if(!drag)return;
+ const {kind,moved}=drag;
+ if(kind==='student'&&moved){
+   const target=seatAt(e.clientX,e.clientY);
+   if(target)assignSeat(drag.id,target);
+ }else if(kind==='desk'&&moved){
+   const conflicts=newSeparationConflicts(drag.conflicts);
+   if(conflicts.length){
+     Object.assign(drag.d,drag.origin);
+     draw();
+     status('assignmentStatus','Verschieben wegen Trennregel nicht möglich: '+describeRules(conflicts),true);
+   }else if(drag.conflicts.length){
+     reportAssignments('Tisch verschoben. ');
+   }
+ }else if(!moved){
+   const d=kind==='student'?drag.source?.d:drag.d;
+   const i=kind==='student'?drag.source?.i:kind==='tap'?drag.i:drag.seat;
+   if(d&&i!=null){
+     const key=d.id+':'+i,now=Date.now();
+     if(editMode==='students'||planViewport.classList.contains('is-expanded')||(lastTap?.key===key&&now-lastTap.time<650)){
+       openSeat(d.id,i);
+       lastTap=null;
+     }else{
+       lastTap={key,time:now};
+       closeSeat();
+       draw();
+     }
+   }else if(d&&kind==='tap'){
+     closeSeat();
+     draw();
+   }
+ }
+ cleanupDrag();
+});
+window.addEventListener('pointercancel',()=>{
+ if(drag?.kind==='desk'&&drag.moved){
+   Object.assign(drag.d,drag.origin);
+   draw();
+ }
+ cleanupDrag();
+});
 function renderUnseated(){let used=new Set(desks.flatMap(d=>d.occupants)),kids=students.filter(s=>s.name.trim()&&!used.has(s.id));$('unseatedWrap').hidden=!kids.length;let box=$('unseated');box.replaceChildren();for(let s of kids){let b=document.createElement('button');b.textContent=s.name;b.type='button';b.addEventListener('pointerdown',e=>startStudent(s.id,null,e));box.append(b)}}
-$('mode').onclick=()=>setMode(editMode==='tables'?'students':'tables');setMode('tables');
-function openSeat(id,i){seatTarget={id,i};let d=desks.find(d=>d.id===id);$('seatLabel').textContent='Sitzplatz '+(i+1)+':';let sel=$('seatSelect');sel.replaceChildren(new Option('– leer –',''));students.forEach(s=>sel.add(new Option(s.name,s.id)));sel.value=d.occupants[i]||'';$('seatMenu').classList.add('visible')}function closeSeat(){seatTarget=null;$('seatMenu').classList.remove('visible')}$('seatApply').onclick=()=>{if(!seatTarget)return;let d=desks.find(d=>d.id===seatTarget.id);if(!d)return closeSeat();let id=$('seatSelect').value||null,old=d.occupants[seatTarget.i];if(id){for(let a of desks)for(let j=0;j<a.n;j++)if(a.occupants[j]===id&&!(a===d&&j===seatTarget.i))a.occupants[j]=old}d.occupants[seatTarget.i]=id;closeSeat();draw();reportAssignments('Manuell geändert. ')};$('seatClose').onclick=closeSeat;$('single').onclick=()=>addDesk(1);$('double').onclick=()=>addDesk(2);$('grid').onclick=grid;$('rotate').onclick=()=>{let d=desks.find(d=>d.id===selected);if(d){d.angle=(d.angle+90)%360;within(d);draw()}};$('changeType').onclick=()=>{let d=desks.find(d=>d.id===selected);if(!d)return;if(d.n===2&&d.occupants[1]&&!confirm('Der zweite Platz ist belegt. Trotzdem zum Einzeltisch ändern?'))return;d.n=d.n===2?1:2;d.occupants=Array.from({length:d.n},(_,i)=>d.occupants[i]||null);closeSeat();within(d);draw()};$('removeDesk').onclick=()=>{desks=desks.filter(d=>d.id!==selected);selected=null;closeSeat();draw()};$('clearDesks').onclick=()=>{if(confirm('Alle Tische löschen?')){desks=[];selected=null;closeSeat();draw()}};$('title').oninput=draw;$('print').onclick=()=>window.print();
+$('modeTables').onclick=()=>{closeSeat();setMode('tables');};
+$('modeStudents').onclick=()=>{closeSeat();setMode('students');};
+setMode('tables');
+function openSeat(id,i){
+ const desk=desks.find(d=>d.id===id);
+ if(!desk||i>=desk.n)return;
+ seatTarget={id,i};
+ selected=id;
+ draw();
+ renderSeatMenu();
+ const menu=$('seatMenu');
+ if(typeof menu.showPopover==='function'&&!menu.matches(':popover-open'))menu.showPopover();
+ positionSeatMenu();
+}
+function positionSeatMenu(){
+ const menu=$('seatMenu');
+ if(!seatTarget)return;
+ const seat=plan.querySelector(`[data-id="${seatTarget.id}"] [data-seat="${seatTarget.i}"]`);
+ if(!seat)return;
+ const target=seat.getBoundingClientRect();
+ const width=menu.offsetWidth,height=menu.offsetHeight;
+ const bottom=$('editorActions').getBoundingClientRect().top-8;
+ const below=target.bottom+8;
+ menu.style.left=clamp(target.left,8,Math.max(8,document.documentElement.clientWidth-width-8))+'px';
+ menu.style.top=clamp(below+height<=bottom?below:target.top-height-8,8,Math.max(8,bottom-height))+'px';
+}
+window.addEventListener('resize',positionSeatMenu);
+window.addEventListener('scroll',positionSeatMenu,true);
+function renderSeatMenu(){
+ const desk=desks.find(d=>d.id===seatTarget?.id);
+ if(!desk)return closeSeat();
+ const i=seatTarget.i;
+ const occupant=desk.occupants[i];
+ const fixed=desk.fixed[i];
+ $('seatLabel').textContent=`Platz ${i+1} · ${nameOf(occupant)||'frei'}${fixed?' · fixiert':''}`;
+ const select=$('seatSelect');
+ select.replaceChildren(new Option('– leer –',''));
+ const fixedIds=new Set(desks.flatMap(d=>d.occupants.filter((id,j)=>d.fixed[j])));
+ for(const student of students){
+   const option=new Option(student.name,student.id);
+   option.disabled=student.id!==occupant&&fixedIds.has(student.id);
+   select.add(option);
+ }
+ select.value=occupant||'';
+ select.disabled=$('seatApply').disabled=fixed;
+ $('seatFix').disabled=!occupant;
+ $('seatFix').textContent=fixed?'Fixierung lösen':'Platz fixieren';
+ $('seatFix').setAttribute('aria-pressed',String(fixed));
+ $('seatMenu').classList.add('visible');
+}
+function closeSeat(){
+ const menu=$('seatMenu');
+ if(typeof menu.hidePopover==='function'&&menu.matches(':popover-open'))menu.hidePopover();
+ seatTarget=null;
+ menu.classList.remove('visible');
+}
+$('seatApply').onclick=()=>{
+ const desk=desks.find(d=>d.id===seatTarget?.id);
+ if(!desk)return closeSeat();
+ const id=$('seatSelect').value||null;
+ if(desk.occupants[seatTarget.i]===id)closeSeat();
+ else assignSeat(id,{d:desk,i:seatTarget.i});
+};
+$('seatFix').onclick=()=>{
+ const desk=desks.find(d=>d.id===seatTarget?.id);
+ if(!desk?.occupants[seatTarget.i])return;
+ desk.fixed[seatTarget.i]=!desk.fixed[seatTarget.i];
+ draw();
+ renderSeatMenu();
+};
+function rotateSelectedDesk(){
+ const desk=desks.find(d=>d.id===selected);
+ if(!desk)return;
+ const previous=separationConflicts();
+ const origin={x:desk.x,y:desk.y,angle:desk.angle};
+ desk.angle=(desk.angle+15)%360;
+ within(desk);
+ const conflicts=newSeparationConflicts(previous);
+ if(conflicts.length){
+   Object.assign(desk,origin);
+   status('assignmentStatus','Drehung wegen Trennregel nicht möglich: '+describeRules(conflicts),true);
+   return;
+ }
+ draw();
+ if(desks.some(d=>d.occupants.some(Boolean)))reportAssignments('Tisch gedreht. ');
+ positionSeatMenu();
+}
+$('seatClose').onclick=closeSeat;
+$('seatMenu').addEventListener('keydown',event=>{
+ if(event.key!=='Escape')return;
+ const seat=plan.querySelector(`[data-id="${seatTarget?.id}"] [data-seat="${seatTarget?.i}"]`);
+ closeSeat();
+ seat?.focus();
+});
+$('single').onclick=()=>addDesk(1);
+$('double').onclick=()=>addDesk(2);
+$('grid').onclick=openLayouts;
+$('rotate').onclick=rotateSelectedDesk;
+$('seatRotate').onclick=rotateSelectedDesk;
+$('changeType').onclick=()=>{
+ const desk=desks.find(d=>d.id===selected);
+ if(!desk)return;
+ if(desk.n===2&&desk.occupants[1]&&!confirm(desk.fixed[1]
+    ?'Der zweite Platz ist fixiert. Platz und Fixierung entfernen?'
+    :'Der zweite Platz ist belegt. Trotzdem zum Einzeltisch ändern?'))return;
+ const previous=separationConflicts();
+ const origin={x:desk.x,y:desk.y,n:desk.n,occupants:desk.occupants,fixed:desk.fixed};
+ desk.n=desk.n===2?1:2;
+ desk.occupants=Array.from({length:desk.n},(_,i)=>origin.occupants[i]||null);
+ desk.fixed=Array.from({length:desk.n},(_,i)=>!!origin.fixed[i]);
+ within(desk);
+ const conflicts=newSeparationConflicts(previous);
+ if(conflicts.length){
+   Object.assign(desk,origin);
+   status('assignmentStatus','Tischänderung wegen Trennregel nicht möglich: '+describeRules(conflicts),true);
+   return;
+ }
+ closeSeat();
+ draw();
+ if(previous.length)reportAssignments();
+};
+$('removeDesk').onclick=()=>{desks=desks.filter(d=>d.id!==selected);selected=null;closeSeat();draw()};$('clearDesks').onclick=()=>{if(confirm('Alle Tische löschen?')){desks=[];selected=null;closeSeat();draw()}};$('title').oninput=draw;$('print').onclick=()=>window.print();
 function makeStudent(name='',gender='?',suggested=false){return {id:uid(),name,gender,talk:false,distract:false,front:false,suggested,photo:''}}
 // Only locally decoded, bounded raster images are stored. No network upload.
 function validPhoto(value){return typeof value==='string'&&value.length<=500000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)}
@@ -58,56 +604,1100 @@ function studentPhotoControls(s){
  input.onchange=async()=>{const file=input.files[0];if(!file)return;pick.disabled=true;remove.disabled=true;msg.hidden=true;try{const data=await readStudentPhoto(file);if(students.includes(s)){s.photo=data;renderStudents();draw()}}catch(e){msg.textContent=e.message||'Foto konnte nicht geladen werden.';msg.hidden=false}finally{input.value='';pick.disabled=false;remove.disabled=false}};
  actions.append(pick,remove,input);row.append(preview,actions,msg);return row;
 }
-function renderStudents(){const box=$('students');box.replaceChildren();for(let s of students){let div=document.createElement('div');div.className='student';let name=document.createElement('input');name.className='name';name.value=s.name;name.placeholder='Name';name.setAttribute('aria-label','Name');name.oninput=()=>{s.name=name.value;draw();renderConnections()};let rem=document.createElement('button');rem.className='remove danger';rem.textContent='×';rem.title='Kind entfernen';rem.onclick=()=>{students=students.filter(a=>a.id!==s.id);for(let d of desks)d.occupants=d.occupants.map(id=>id===s.id?null:id);connections=connections.map(c=>({...c,ids:c.ids.filter(id=>id!==s.id)})).filter(c=>c.ids.length>=(c.type==='pair'?2:3));renderStudents();draw();renderConnections()};div.append(name,rem);let row=document.createElement('div');row.className='row';let sel=document.createElement('select');sel.setAttribute('aria-label','Geschlecht von '+s.name);for(let [k,v] of [['?','Unklar / offen'],['w','Mädchen'],['m','Junge'],['d','Divers']])sel.add(new Option(v,k));sel.value=s.gender;let badge=document.createElement('small');badge.className='review-label';const update=()=>{badge.textContent=s.suggested?(s.gender==='?'?'Unklar – bitte prüfen':'Namensvorschlag – bitte prüfen'):'Manuell / geprüft';};sel.onchange=()=>{s.gender=sel.value;s.suggested=false;update()};let ok=document.createElement('button');ok.textContent='✓';ok.title='Angabe bestätigen';ok.onclick=()=>{s.suggested=false;update()};row.append(sel,ok);for(let [key,label] of [['talk','redet viel'],['distract','leicht ablenkbar'],['front','vorne']]){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!s[key];c.onchange=()=>s[key]=c.checked;l.append(c,document.createTextNode(label));row.append(l)}div.append(row,badge,studentPhotoControls(s));update();box.append(div)}}
+function studentGenderSelect(student){
+ const select=document.createElement('select');
+ select.setAttribute('aria-label','Geschlecht von '+student.name);
+ for(const [value,label] of [['?','Unklar / offen'],['w','Mädchen'],['m','Junge'],['d','Divers']]){
+   select.add(new Option(label,value));
+ }
+ select.value=student.gender;
+ return select;
+}
+function reviewLabel(student){
+ if(!student.suggested)return 'Manuell / geprüft';
+ return student.gender==='?'?'Unklar – bitte prüfen':'Namensvorschlag – bitte prüfen';
+}
+let pdfReview=null;
+function updateReviewCount(){
+ const list=pdfReview?.students||students;
+ const count=list.filter(student=>student.name.trim()).length;
+ const pending=list.filter(student=>student.name.trim()&&student.suggested).length;
+ $('reviewCount').textContent=count+(count===1?' Name':' Namen')+(pending?' · '+pending+' zu prüfen':'');
+ $('confirmAllNames').disabled=pdfReview!==null&&!count;
+}
+function updateClassStatus(){
+ const pending=students.filter(s=>s.suggested).length;
+ const open=students.filter(s=>s.gender==='?').length;
+ const names=students.filter(s=>s.name.trim()).length;
+ const count=names===1?'1 Name in der Klassenliste.':names+' Namen in der Klassenliste.';
+ status('classStatus',count+(pending?' '+pending+' Angaben zu prüfen.':'')+(open?' '+open+' ohne Zuordnung.':''));
+}
+function renderReviewList(){
+ const list=$('reviewList');
+ list.replaceChildren();
+ const reviewed=pdfReview?.students||students.filter(student=>student.name.trim());
+ for(const student of reviewed){
+   const entry=document.createElement('div');
+   entry.className='review-entry';
+   const name=document.createElement(pdfReview?'input':'h3');
+   if(pdfReview){
+     name.value=student.name;
+     name.placeholder='Vor- und Nachname';
+     name.setAttribute('aria-label','Name in Zeile '+(reviewed.indexOf(student)+1));
+   }else name.textContent=student.name;
+   const controls=document.createElement('div');
+   controls.className='row';
+   const select=studentGenderSelect(student);
+   const confirm=document.createElement('button');
+   confirm.textContent='Bestätigen';
+   confirm.setAttribute('aria-label','Angabe bestätigen für '+student.name);
+   const label=document.createElement('small');
+   const update=()=>{
+     entry.dataset.gender=student.gender;
+     label.textContent=reviewLabel(student);
+     confirm.hidden=!student.suggested;
+   };
+   if(pdfReview)name.oninput=()=>{
+     student.name=name.value;
+     if(student.suggested)student.gender=guessGender(student.name,pdfReview.order);
+     select.value=student.gender;
+     select.setAttribute('aria-label','Geschlecht von '+student.name);
+     confirm.setAttribute('aria-label','Angabe bestätigen für '+student.name);
+     update();
+     updateReviewCount();
+   };
+   select.onchange=()=>{
+     student.gender=select.value;
+     student.suggested=false;
+     update();
+     updateReviewCount();
+   };
+   confirm.onclick=()=>{
+     student.suggested=false;
+     select.focus();
+     update();
+     updateReviewCount();
+   };
+   controls.append(select,confirm);
+   entry.append(name,controls,label);
+   list.append(entry);
+   update();
+ }
+ updateReviewCount();
+}
+function openNameReview(draft=null){
+ pdfReview=draft;
+ $('reviewTitle').textContent=draft?'PDF-Klassenliste prüfen':'Namensangaben bestätigen';
+ $('reviewHint').textContent=draft
+   ?'Prüfe die Namen und Zuordnungen. Leere Namensfelder werden übersprungen.'
+   :'Prüfe die vorgeschlagenen Zuordnungen. Unklare Angaben können offen bleiben.';
+ $('confirmAllNames').textContent=draft?'Alle bestätigen und übernehmen':'Alle bestätigen';
+ $('closeReview').textContent=draft?'Abbrechen':'Schließen';
+ $('addReviewName').hidden=!draft;
+ status('reviewPdfInfo',draft?.note||'',!!draft?.warn);
+ renderReviewList();
+ $('reviewList').scrollTop=0;
+ $('reviewDialog').showModal();
+}
+$('reviewNames').onclick=()=>openNameReview();
+$('closeReview').onclick=()=>$('reviewDialog').close();
+$('addReviewName').onclick=()=>{
+ if(!pdfReview)return;
+ pdfReview.students.push(makeStudent('','?',true));
+ renderReviewList();
+ $('reviewList').querySelector('.review-entry:last-child input')?.focus();
+};
+$('confirmAllNames').onclick=()=>{
+ if(pdfReview){
+   const accepted=pdfReview.students.filter(student=>student.name.trim());
+   if(!accepted.length||!confirmRosterReplacement())return;
+   for(const student of accepted){
+     student.name=student.name.trim();
+     student.suggested=false;
+   }
+   $('nameOrder').value=pdfReview.order;
+   $('classText').value='';
+   pdfReview=null;
+   replaceRoster(accepted);
+   status('pdfStatus',accepted.length+(accepted.length===1?' Name übernommen.':' Namen übernommen.'));
+ }else{
+   for(const student of students)student.suggested=false;
+ }
+ $('reviewDialog').close();
+};
+$('reviewDialog').addEventListener('close',()=>{
+ if(pdfReview){
+   pdfReview=null;
+   status('pdfStatus','PDF-Import abgebrochen.');
+ }
+ renderStudents();
+ updateClassStatus();
+ scheduleSaveState();
+});
+function studentSeatCriteria(student){
+ const details=document.createElement('details');
+ details.className='student-criteria';
+ const summary=document.createElement('summary');
+ summary.append('Sitzkriterien');
+ const tags=document.createElement('span');
+ tags.className='student-criteria-tags';
+ summary.append(tags);
+ const options=document.createElement('div');
+ options.className='row';
+ const criteria=[['talk','Redet viel'],['distract','Leicht ablenkbar'],['front','Vorne']];
+ const refresh=()=>{
+   tags.replaceChildren(...criteria.filter(([key])=>student[key]).map(([,label])=>{
+     const tag=document.createElement('span');
+     tag.className='student-criteria-tag';
+     tag.textContent=label;
+     return tag;
+   }));
+ };
+ for(const [key,text] of criteria){
+   const label=document.createElement('label');
+   const checkbox=document.createElement('input');
+   checkbox.type='checkbox';
+   checkbox.checked=!!student[key];
+   checkbox.onchange=()=>{
+     student[key]=checkbox.checked;
+     refresh();
+   };
+   label.append(checkbox,text);
+   options.append(label);
+ }
+ refresh();
+ details.append(summary,options);
+ return details;
+}
+function renderStudents(){const box=$('students');$('reviewNames').hidden=!students.some(s=>s.name.trim());box.replaceChildren();for(let s of students){let div=document.createElement('div');div.className='student';let name=document.createElement('input');name.className='name';name.value=s.name;name.placeholder='Name';name.setAttribute('aria-label','Name');name.oninput=()=>{s.name=name.value;sel.setAttribute('aria-label','Geschlecht von '+s.name);$('reviewNames').hidden=!students.some(s=>s.name.trim());draw();renderConnections()};let rem=document.createElement('button');rem.className='remove danger';rem.textContent='×';rem.title='Kind entfernen';rem.onclick=()=>{students=students.filter(a=>a.id!==s.id);for(const d of desks)for(let i=0;i<d.n;i++)if(d.occupants[i]===s.id){d.occupants[i]=null;d.fixed[i]=false}closeSeat();connections=connections.map(c=>({...c,ids:c.ids.filter(id=>id!==s.id)})).filter(c=>c.ids.length>=(c.type==='group'?3:2));renderStudents();draw();renderConnections()};div.append(name,rem);let row=document.createElement('div');row.className='row';let sel=studentGenderSelect(s);let badge=document.createElement('small');badge.className='review-label';const update=()=>{div.dataset.gender=s.gender;badge.textContent=reviewLabel(s)};sel.onchange=()=>{s.gender=sel.value;s.suggested=false;update();updateClassStatus()};row.append(sel);div.append(row,badge,studentPhotoControls(s),studentSeatCriteria(s));update();box.append(div)}}
 $('addStudent').onclick=()=>{students.push(makeStudent());renderStudents();draw();$('students').scrollTop=$('students').scrollHeight};
-$('import').onclick=()=>{let lines=$('classText').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length)return;if(students.length&&!confirm('Vorhandene Klassenliste und ihre Kriterien ersetzen?'))return;students=lines.map(l=>{let [n,g]=l.split(';').map(s=>s.trim());g=(g||'').toLowerCase();return makeStudent(n,['w','m','d','?'].includes(g)?g:guessGender(n,$('nameOrder').value),!['w','m','d','?'].includes(g))}).filter(s=>s.name);connections=[];for(let d of desks)d.occupants.fill(null);renderStudents();renderConnections();draw();status('assignmentStatus','');status('classStatus',`${students.length} Namen übernommen. Bitte Vorschläge prüfen; ${students.filter(s=>s.gender==='?').length} unklar.`)};$('clearNames').onclick=()=>{desks.forEach(d=>d.occupants.fill(null));draw();status('assignmentStatus','')};
+function confirmRosterReplacement(){
+ return !students.length||confirm('Vorhandene Klassenliste und ihre Kriterien ersetzen?');
+}
+function replaceRoster(newStudents){
+ students=newStudents;
+ connections=[];
+ for(const desk of desks){
+   desk.occupants.fill(null);
+   desk.fixed.fill(false);
+ }
+ closeSeat();
+ renderStudents();
+ renderConnections();
+ draw();
+ status('assignmentStatus','');
+ adoptedRosterText=$('classText').value;
+ updateClassStatus();
+}
+$('import').onclick=()=>{
+ const lines=$('classText').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+ if(!lines.length||!confirmRosterReplacement())return;
+ const accepted=lines.map(line=>{
+   let [name,gender]=line.split(';').map(part=>part.trim());
+   gender=(gender||'').toLowerCase();
+   const supplied=['w','m','d','?'].includes(gender);
+   return makeStudent(name,supplied?gender:guessGender(name,$('nameOrder').value),!supplied);
+ }).filter(student=>student.name);
+ replaceRoster(accepted);
+ if(students.length)openNameReview();
+};
+$('clearNames').onclick=()=>{for(const d of desks)for(let i=0;i<d.n;i++)if(!d.fixed[i])d.occupants[i]=null;closeSeat();draw();status('assignmentStatus','')};
 function slots(){return desks.flatMap(d=>Array.from({length:d.n},(_,i)=>{let a=d.angle*Math.PI/180,offset=d.n===2?(i-.5)*dimensions(d)[0]/2:0;return {d,i,x:d.x+Math.cos(a)*offset,y:d.y+Math.sin(a)*offset}}))}function norm(s){return String(s||'').trim().toLocaleLowerCase('de')}function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function nameKey(s){return String(s||'').normalize('NFC').trim().toLocaleLowerCase('de')}
 const femaleNames=new Set(["Adele", "Adelgunde", "Adelheid", "Adelinde", "Adeline", "Adina", "Adolfine", "Adriana", "Adriane", "Aenne", "Agata", "Agatha", "Agathe", "Agnes", "Agnieszka", "Albertine", "Albina", "Aleksandra", "Alena", "Alex", "Alexa", "Alexandra", "Ali", "Alice", "Alicia", "Alicja", "Alida", "Alina", "Aline", "Alla", "Alma", "Almut", "Almuth", "Aloisia", "Alva", "Alwina", "Alwine", "Amalia", "Amalie", "Amanda", "Amelia", "Amelie", "Amina", "Amira", "Amélie", "Ana", "Anastasia", "Andrea", "Aneta", "Anett", "Anette", "Angela", "Angelica", "Angelika", "Angelina", "Angelique", "Anica", "Anika", "Anisa", "Anissa", "Anita", "Anja", "Anka", "Anke", "Ann", "Ann-Kathrin", "Anna", "Anna-Lena", "Anna-Luise", "Anna-Maria", "Anna-Marie", "Annabell", "Annabelle", "Annaliese", "Annamaria", "Anne", "Anne-Kathrin", "Anne-Katrin", "Anne-Marie", "Anne-Rose", "Annedore", "Annegret", "Annegrete", "Annekatrin", "Anneke", "Annelene", "Anneli", "Annelie", "Annelies", "Anneliese", "Annelise", "Annelore", "Annemarie", "Annemie", "Annerose", "Annett", "Annette", "Anni", "Annie", "Annika", "Annita", "Anny", "Antje", "Antoinette", "Antonia", "Antonie", "Antonietta", "Antonina", "Apollonia", "Ariane", "Ariel", "Arzu", "Asel", "Asta", "Astrid", "Asya", "Augusta", "Auguste", "Aurelia", "Aurora", "Ava", "Ayana", "Ayla", "Aylin", "Aylina", "Aynur", "Ayse", "Aysel", "Ayten", "Ayşe", "Azra", "Babett", "Babette", "Barbara", "Beata", "Beate", "Beatrice", "Beatrix", "Belinda", "Benita", "Berit", "Bernadette", "Bernhardine", "Berta", "Bertha", "Betina", "Betti", "Bettina", "Betty", "Bianca", "Bianka", "Birgid", "Birgit", "Birgitt", "Birgitta", "Birte", "Birthe", "Blanka", "Bozena", "Branka", "Brigitta", "Brigitte", "Brit", "Brita", "Britt", "Britta", "Brunhild", "Brunhilde", "Bruni", "Bärbel", "Camilla", "Can", "Canan", "Caren", "Carin", "Carina", "Carla", "Carmela", "Carmen", "Carmine", "Carola", "Carolin", "Carolina", "Caroline", "Caterina", "Catharina", "Catherine", "Cathleen", "Cathrin", "Catrin", "Cecilia", "Centa", "Ceylin", "Chantal", "Charlie", "Charlotte", "Christa", "Christa-Maria", "Christel", "Christiana", "Christiane", "Christin", "Christina", "Christine", "Christl", "Cilli", "Cilly", "Cindy", "Claire", "Clara", "Clarissa", "Claudia", "Cläre", "Concetta", "Conny", "Constance", "Constanze", "Cora", "Cordula", "Corina", "Corinna", "Corinne", "Cornelia", "Cosima", "Cristina", "Cynthia", "Cäcilia", "Cäcilie", "Dagmar", "Dajana", "Damaris", "Dana", "Dani", "Danica", "Daniela", "Danielle", "Danuta", "Daria", "Deborah", "Delia", "Denise", "Deniz", "Derya", "Desiree", "Diana", "Diane", "Dietlind", "Dietlinde", "Dila", "Dilara", "Dina", "Dolores", "Dominique", "Donata", "Dora", "Doreen", "Dorina", "Doris", "Dorit", "Dorle", "Dorota", "Dorothe", "Dorothea", "Dorothee", "Dragica", "Dunja", "Dörte", "Dörthe", "Ecrin", "Edda", "Edelgard", "Edeltraud", "Edeltraut", "Edeltrud", "Edit", "Edith", "Editha", "Ehrentraud", "Eileen", "Ekaterina", "Elena", "Eleni", "Elenore", "Eleonora", "Eleonore", "Elfi", "Elfie", "Elfriede", "Eliana", "Elif", "Elina", "Elisa", "Elisabet", "Elisabeth", "Elise", "Elizabeth", "Elke", "Ella", "Ellen", "Elli", "Ellie", "Ellinor", "Elly", "Elma", "Elsa", "Elsbeth", "Else", "Elvira", "Elwira", "Elzbieta", "Emely", "Emilia", "Emilie", "Emily", "Emine", "Emma", "Emmi", "Emmy", "Erdmute", "Eren", "Erica", "Erika", "Erna", "Ernestine", "Eslem", "Esma", "Ester", "Esther", "Etta", "Eugenia", "Eugenie", "Eva", "Eva-Maria", "Eva-Marie", "Evamaria", "Evangelia", "Evelin", "Eveline", "Evelyn", "Evelyne", "Evi", "Evin", "Ewa", "Eylül", "Fabienne", "Fadime", "Fanny", "Fatima", "Fatma", "Felicia", "Felicitas", "Felizitas", "Filiz", "Flora", "Florence", "Florentine", "Franca", "Francesca", "Francoise", "Franka", "Franziska", "Frauke", "Frederike", "Freia", "Freya", "Frida", "Frieda", "Friedericke", "Friederike", "Friedhilde", "Friedl", "Friedlinde", "Gabi", "Gabriela", "Gabriele", "Gabriella", "Gaby", "Galina", "Genoveva", "Georgia", "Georgine", "Geraldine", "Gerda", "Gerdi", "Gerhild", "Gerlind", "Gerlinde", "Gerta", "Gerti", "Gertraud", "Gertraude", "Gertraut", "Gertrud", "Gertrude", "Gesa", "Gesche", "Gesine", "Geza", "Giesela", "Gilda", "Gina", "Giovanna", "Gisa", "Gisela", "Gislinde", "Gitta", "Gitte", "Giuseppina", "Gloria", "Gordana", "Grazyna", "Greta", "Gretchen", "Grete", "Gretel", "Gretl", "Grit", "Gudrun", "Gudula", "Gunda", "Gundel", "Gundi", "Gundula", "Gunhild", "Gusti", "Gönül", "Gülay", "Gülsen", "Gülten", "Halina", "Hanife", "Hanna", "Hannah", "Hannchen", "Hanne", "Hanne-Lore", "Hannelore", "Hanny", "Harriet", "Hatice", "Hedda", "Hedi", "Hedwig", "Hedy", "Heide", "Heide-Marie", "Heidelinde", "Heidelore", "Heidemarie", "Heiderose", "Heidi", "Heidrun", "Heike", "Helen", "Helena", "Helene", "Helga", "Hella", "Helma", "Helmtrud", "Henni", "Henny", "Henri", "Henriette", "Henrike", "Herlinde", "Herma", "Hermine", "Herta", "Hertha", "Hilda", "Hildburg", "Hilde", "Hildegard", "Hildegart", "Hildegund", "Hildegunde", "Hilma", "Hiltraud", "Hiltrud", "Hira", "Hubertine", "Hulda", "Hülya", "Ida", "Ildiko", "Ilka", "Ilona", "Ilonka", "Ilse", "Iman", "Imelda", "Imke", "Ina", "Ines", "Inga", "Inge", "Ingeborg", "Ingeburg", "Ingelore", "Ingetraud", "Ingetraut", "Ingrid", "Ingried", "Inka", "Inken", "Inna", "Insa", "Ira", "Irem", "Irena", "Irene", "Irina", "Iris", "Irma", "Irmela", "Irmengard", "Irmgard", "Irmhild", "Irmi", "Irmingard", "Irmtraud", "Irmtraut", "Irmtrud", "Isa", "Isabel", "Isabell", "Isabella", "Isabelle", "Isolde", "Ivana", "Ivanka", "Ivonne", "Iwona", "Jacqueline", "Jadwiga", "Jana", "Jane", "Janet", "Janett", "Janette", "Janin", "Janina", "Janine", "Janis", "Janna", "Jaqueline", "Jasmin", "Jasmina", "Jeanette", "Jeannette", "Jeannine", "Jelena", "Jennifer", "Jenny", "Jessica", "Jessika", "Jo", "Joana", "Joanna", "Johanna", "Johanne", "Jolanda", "Jolanta", "Jolanthe", "Jona", "Jonah", "Jordan", "Josefa", "Josefine", "Josephine", "Judith", "Jule", "Julia", "Juliana", "Juliane", "Julie", "Juna", "Justina", "Justine", "Jutta", "Karen", "Karin", "Karina", "Karla", "Karola", "Karolin", "Karolina", "Karoline", "Kata", "Katalin", "Katarina", "Katarzyna", "Katerina", "Katharina", "Katharine", "Katherina", "Kathi", "Kathleen", "Kathrin", "Kathy", "Kati", "Katja", "Katrin", "Katy", "Kaya", "Kerstin", "Kim", "Kira", "Kirsten", "Kirstin", "Klara", "Klaudia", "Klothilde", "Kläre", "Konstanze", "Kordula", "Korinna", "Kornelia", "Kreszentia", "Kreszenz", "Kriemhild", "Krista", "Kristiane", "Kristin", "Kristina", "Kristine", "Krystyna", "Kunigunda", "Kunigunde", "Käte", "Käthe", "Käthi", "Laila", "Lana", "Lara", "Larisa", "Larissa", "Laura", "Lea", "Leila", "Lena", "Lene", "Leni", "Leokadia", "Leona", "Leonie", "Leonora", "Leonore", "Leopoldine", "Leyla", "Lia", "Liah", "Lian", "Liana", "Liane", "Lidia", "Lidija", "Lidwina", "Liesa", "Liesbeth", "Lieschen", "Liesel", "Lieselotte", "Lila", "Lili", "Lilia", "Lilian", "Liliana", "Liliane", "Lilija", "Lilli", "Lilly", "Lilo", "Lily", "Lina", "Linda", "Lioba", "Lisa", "Lisbeth", "Liselotte", "Lisette", "Lissi", "Lissy", "Liv", "Livia", "Ljiljana", "Ljubica", "Ljudmila", "Lona", "Loni", "Lore", "Loretta", "Lotte", "Lotti", "Lou", "Louisa", "Louise", "Louna", "Luca", "Lucia", "Lucie", "Ludmila", "Ludmilla", "Ludwina", "Luisa", "Luise", "Luitgard", "Luka", "Luna", "Luzia", "Luzie", "Lydia", "Madeleine", "Madlen", "Magarete", "Magda", "Magdalena", "Magdalene", "Magret", "Magrit", "Maike", "Maila", "Maja", "Malea", "Malgorzata", "Malina", "Mandy", "Manja", "Manuela", "Mara", "Marcella", "Mareen", "Mareike", "Mareile", "Maren", "Marga", "Margaret", "Margareta", "Margarete", "Margaretha", "Margarethe", "Margarita", "Margit", "Margita", "Margitta", "Margot", "Margret", "Margrit", "Maria", "Maria-Luise", "Maria-Theresia", "Mariana", "Marianna", "Marianne", "Marica", "Marie", "Marie-Louise", "Marie-Luise", "Marie-Theres", "Marie-Therese", "Mariechen", "Mariele", "Marieluise", "Marietta", "Marija", "Marika", "Marina", "Mariola", "Marion", "Marisa", "Marit", "Marita", "Maritta", "Marjan", "Marleen", "Marlen", "Marlene", "Marlies", "Marliese", "Marlis", "Marta", "Martha", "Martina", "Martine", "Mary", "Marzena", "Mathilda", "Mathilde", "Matilda", "Maya", "Mechthild", "Mechthilde", "Mechtild", "Meike", "Melanie", "Melek", "Melina", "Melisa", "Melissa", "Melita", "Melitta", "Meral", "Mercedes", "Meryem", "Meta", "Mia", "Michaela", "Michaele", "Michelle", "Mika", "Mila", "Milena", "Milica", "Milka", "Mina", "Minna", "Mira", "Miray", "Mirella", "Miriam", "Mirja", "Mirjam", "Mirjana", "Miroslawa", "Misha", "Mona", "Monica", "Monika", "Monique", "Monja", "Myriam", "Nada", "Nadeschda", "Nadeshda", "Nadia", "Nadin", "Nadine", "Nadja", "Naila", "Nala", "Nancy", "Naomi", "Natali", "Natalia", "Natalie", "Natalija", "Natalja", "Natascha", "Nathalie", "Naya", "Nayla", "Nela", "Nele", "Nelli", "Nelly", "Nermin", "Nevenka", "Nicola", "Nicole", "Nika", "Niki", "Nikita", "Nina", "Nisa", "Noemi", "Noor", "Nora", "Norma", "Notburga", "Nour", "Noura", "Nourah", "Noémie", "Nuran", "Nuray", "Nurten", "Oda", "Olav", "Olena", "Olga", "Olivia", "Ortrud", "Ortrun", "Ottilie", "Oxana", "Pamela", "Paola", "Pascale", "Patricia", "Patrizia", "Paula", "Paulina", "Pauline", "Peggy", "Petra", "Philomena", "Pia", "Polina", "Priska", "Rabea", "Radmila", "Rahel", "Raisa", "Raissa", "Ramona", "Rania", "Ranya", "Raphaela", "Rebecca", "Rebekka", "Regina", "Regine", "Reingard", "Reinhild", "Reinhilde", "Rena", "Renata", "Renate", "Rene", "Reni", "René", "Resi", "Ria", "Ricarda", "Rita", "Robin", "Romana", "Romy", "Ronja", "Rosa", "Rosa-Maria", "Rosalia", "Rosalie", "Rosalinde", "Rose", "Rose-Marie", "Rosel", "Roselinde", "Rosemarie", "Rosi", "Rosina", "Rosita", "Rosl", "Rosmarie", "Roswita", "Roswitha", "Rotraud", "Rotraut", "Ruby", "Ruth", "Ruthild", "Sabina", "Sabine", "Sabrina", "Sacha", "Samira", "Sandra", "Sandy", "Sara", "Sarah", "Sarina", "Sascha", "Sasha", "Saskia", "Selin", "Selma", "Semra", "Senta", "Serpil", "Sevim", "Sibel", "Sibilla", "Sibille", "Sibylla", "Sibylle", "Sieglinde", "Siegrid", "Siegried", "Siegrun", "Siglinde", "Sigrid", "Sigrun", "Sila", "Silja", "Silke", "Silva", "Silvana", "Silvia", "Simona", "Simone", "Sina", "Sinaida", "Slavica", "Sofia", "Sofie", "Solveig", "Songül", "Sonia", "Sonja", "Sophia", "Sophie", "Stefani", "Stefania", "Stefanie", "Steffi", "Stella", "Stephanie", "Stilla", "Susan", "Susana", "Susann", "Susanna", "Susanne", "Suse", "Susi", "Suzanne", "Svea", "Svenja", "Svetlana", "Swantje", "Swetlana", "Sybilla", "Sybille", "Sylke", "Sylvana", "Sylvia", "Sylvie", "Sylwia", "Sümeyye", "Tabea", "Tamara", "Tania", "Tanja", "Tatiana", "Tatjana", "Taylor", "Telse", "Teresa", "Thea", "Theda", "Thekla", "Theodora", "Theres", "Theresa", "Therese", "Theresia", "Tilly", "Tina", "Toni", "Traude", "Traudel", "Traudl", "Traute", "Trude", "Trudel", "Trudi", "Tülay", "Türkan", "Ulla", "Ulrike", "Undine", "Ursel", "Ursula", "Urszula", "Urte", "Uschi", "Uta", "Ute", "Valentina", "Valentine", "Valeri", "Valeria", "Valerie", "Valeska", "Vanessa", "Vera", "Verena", "Veronica", "Veronika", "Veronique", "Vesna", "Victoria", "Viktoria", "Viola", "Violetta", "Virginia", "Viviane", "Walburga", "Waldtraut", "Walentina", "Walli", "Wally", "Waltraud", "Waltraut", "Waltrud", "Wanda", "Wencke", "Wendelin", "Wenke", "Wera", "Wibke", "Wiebke", "Wilfriede", "Wilhelmine", "Wilma", "Wiltrud", "Xenia", "Yara", "Yasemin", "Yasmin", "Yasmine", "Yuki", "Yvette", "Yvonne", "Zdenka", "Zehra", "Zenta", "Zeynep", "Zita", "Zoe", "Zofia", "Zoé", "Zoë", "Änne", "İrem"].map(nameKey)),maleNames=new Set(["Aaron", "Abbas", "Abdul", "Abdullah", "Abraham", "Abram", "Achim", "Ada", "Adalbert", "Adam", "Adelbert", "Adem", "Adolf", "Adrian", "Ahmad", "Ahmed", "Ahmet", "Alan", "Alban", "Albert", "Alberto", "Albin", "Albrecht", "Aldo", "Aleksandar", "Aleksander", "Aleksandr", "Aleksej", "Alessandro", "Alex", "Alexander", "Alexandre", "Alexandros", "Alexei", "Alexej", "Alf", "Alfons", "Alfonso", "Alfred", "Alfredo", "Ali", "Alois", "Aloys", "Alwin", "Amir", "Anastasios", "Anatol", "Anatoli", "Anatolij", "Andre", "Andrea", "Andreas", "Andree", "Andrei", "Andrej", "Andres", "Andrew", "Andrey", "Andrii", "Andrij", "Andrzej", "André", "Andy", "Angelo", "Anselm", "Ansgar", "Ante", "Anthony", "Anto", "Anton", "Antonino", "Antonio", "Antonios", "Antonius", "Apostolos", "Arda", "Arian", "Aribert", "Ariel", "Arif", "Arjan", "Armin", "Arnd", "Arndt", "Arne", "Arnfried", "Arnim", "Arno", "Arnold", "Arnulf", "Aron", "Artem", "Arthur", "Artjom", "Artur", "Artyom", "Athanasios", "Attila", "August", "Augustin", "Axel", "Aydin", "Aydın", "Aziz", "Baldur", "Balthasar", "Baptist", "Baran", "Bartholomäus", "Bastian", "Batuhan", "Bayram", "Bekir", "Bela", "Ben", "Benedikt", "Benjamin", "Benno", "Berat", "Berend", "Bernard", "Bernd", "Bernd-Dieter", "Berndt", "Bernfried", "Bernhard", "Bernt", "Bernward", "Bert", "Berthold", "Bertold", "Bertram", "Bilal", "Birger", "Björn", "Bodo", "Bogdan", "Bohdan", "Boris", "Branko", "Brian", "Bruno", "Burckhard", "Burghard", "Burkard", "Burkhard", "Burkhardt", "Calogero", "Can", "Carl", "Carl-Heinz", "Carlo", "Carlos", "Carmelo", "Carsten", "Celal", "Cem", "Cemal", "Cemil", "Cengiz", "Cetin", "Charles", "Charlie", "Christian", "Christof", "Christoph", "Christopher", "Christos", "Claas", "Claudio", "Claudius", "Claus", "Claus-Dieter", "Claus-Peter", "Clemens", "Conrad", "Constantin", "Cord", "Cornelius", "Cosimo", "Curt", "Czeslaw", "Dagobert", "Damian", "Dan", "Dani", "Daniel", "Daniele", "Daniil", "Danilo", "Danny", "Danylo", "Darius", "Dariusz", "Darko", "David", "Davit", "Denis", "Deniz", "Dennis", "Denny", "Derya", "Detlef", "Detlev", "Diedrich", "Diego", "Dierk", "Dieter", "Diethard", "Diethelm", "Diether", "Dietmar", "Dietrich", "Dima", "Dimitri", "Dimitrios", "Dino", "Dirk", "Ditmar", "Dittmar", "Dogan", "Domenico", "Dominic", "Dominik", "Dominique", "Donald", "Dragan", "Drago", "Dursun", "Dusan", "Eberhard", "Eberhardt", "Eckard", "Eckart", "Eckehard", "Eckhard", "Eckhardt", "Eckhart", "Ecrin", "Edelbert", "Edgar", "Edmund", "Eduard", "Edward", "Edwin", "Efe", "Egbert", "Eggert", "Egon", "Ehrenfried", "Ehrhard", "Eitel", "Ekkehard", "Ekkehart", "Ekrem", "Elias", "Elmar", "Emanuel", "Emil", "Emin", "Emir", "Emirhan", "Emmerich", "Enes", "Engelbert", "Engin", "Enno", "Enrico", "Enver", "Ercan", "Erdal", "Erdogan", "Eren", "Erhard", "Erhardt", "Eric", "Erich", "Erik", "Erkan", "Ernest", "Ernst", "Ernst-August", "Ernst-Dieter", "Ernst-Otto", "Erol", "Erwin", "Eslem", "Eugen", "Evangelos", "Evin", "Ewald", "Eymen", "Fabian", "Falk", "Falko", "Faruk", "Fatih", "Fedor", "Felix", "Ferdi", "Ferdinand", "Ferenc", "Fernando", "Filippo", "Finn", "Florian", "Folker", "Folkert", "Francesco", "Francis", "Francisco", "Franco", "Franjo", "Frank", "Frank-Michael", "Frank-Peter", "Franz", "Franz Josef", "Franz-Josef", "Franz-Peter", "Franz-Xaver", "Fred", "Freddy", "Frederic", "Frederik", "Fredi", "Fredo", "Fredy", "Fridolin", "Friedbert", "Friedemann", "Frieder", "Friedhelm", "Friedhold", "Friedo", "Friedrich", "Friedrich-Karl", "Friedrich-Wilhelm", "Frithjof", "Fritz", "Fynn", "Gabor", "Gabriel", "Gaetano", "Gebhard", "Geert", "Georg", "George", "Georgios", "Gerald", "Gerard", "Gerd", "Gereon", "Gerfried", "Gerhard", "Gerhardt", "Gerhart", "German", "Gernot", "Gero", "Gerold", "Gerolf", "Gert", "Gerwin", "Gilbert", "Gino", "Giorgio", "Giovanni", "Gisbert", "Giuseppe", "Goran", "Gordon", "Gottfried", "Gotthard", "Gotthilf", "Gotthold", "Gottlieb", "Gottlob", "Gregor", "Grzegorz", "Guenter", "Guenther", "Guido", "Guiseppe", "Gunar", "Gundolf", "Gunnar", "Gunter", "Gunther", "Guntram", "Gustav", "Götz", "Günter", "Günther", "H.-Dieter", "Hagen", "Hajo", "Hakan", "Halil", "Hamza", "Hannes", "Hanni", "Hanno", "Hanns", "Hans", "Hans D.", "Hans Dieter", "Hans Georg", "Hans Josef", "Hans Jörg", "Hans Jürgen", "Hans Peter", "Hans-Adolf", "Hans-Albert", "Hans-Bernd", "Hans-Christian", "Hans-Detlef", "Hans-Dieter", "Hans-Dietrich", "Hans-Eberhard", "Hans-Erich", "Hans-Friedrich", "Hans-Georg", "Hans-Gerd", "Hans-Gerhard", "Hans-Günter", "Hans-Günther", "Hans-H.", "Hans-Heinrich", "Hans-Helmut", "Hans-Henning", "Hans-Herbert", "Hans-Hermann", "Hans-Hinrich", "Hans-J.", "Hans-Joachim", "Hans-Jochen", "Hans-Josef", "Hans-Jörg", "Hans-Jürgen", "Hans-Karl", "Hans-Ludwig", "Hans-Martin", "Hans-Michael", "Hans-Otto", "Hans-Peter", "Hans-Rainer", "Hans-Rudolf", "Hans-Theo", "Hans-Ulrich", "Hans-Uwe", "Hans-Walter", "Hans-Werner", "Hans-Wilhelm", "Hans-Willi", "Hans-Wolfgang", "Hansgeorg", "Hansjoachim", "Hansjörg", "Hansjürgen", "Hanspeter", "Harald", "Hardy", "Harm", "Harold", "Harri", "Harro", "Harry", "Hartmut", "Hartmuth", "Hartwig", "Hasan", "Hassan", "Hasso", "Heiko", "Heimo", "Heiner", "Heinfried", "Heini", "Heino", "Heinrich", "Heinz", "Heinz Dieter", "Heinz-Dieter", "Heinz-Georg", "Heinz-Gerd", "Heinz-Günter", "Heinz-Günther", "Heinz-Joachim", "Heinz-Josef", "Heinz-Jürgen", "Heinz-Otto", "Heinz-Peter", "Heinz-Walter", "Heinz-Werner", "Heinz-Wilhelm", "Heinz-Willi", "Helfried", "Helge", "Hellmut", "Hellmuth", "Helmar", "Helmut", "Helmuth", "Hendrik", "Henner", "Henning", "Henri", "Henrik", "Henry", "Henryk", "Herbert", "Heribert", "Hermann", "Hermann Josef", "Hermann-Josef", "Herrmann", "Herwig", "Hilmar", "Hinrich", "Holger", "Holm", "Horst", "Horst-Dieter", "Horst-Günter", "Horst-Peter", "Hubert", "Hubertus", "Hugo", "Hüseyin", "Ian", "Ibrahim", "Ignatz", "Ignaz", "Igor", "Ilhan", "Ilias", "Ilija", "Ilja", "Ilya", "Iman", "Immo", "Imre", "Ingbert", "Ingmar", "Ingo", "Ingolf", "Ioannis", "Isidor", "Ismail", "Ismet", "Istvan", "Ivan", "Ivo", "Iwan", "Jacek", "Jacob", "Jakob", "James", "Jan", "Jan-Peter", "Janis", "Janko", "Jann", "Jannik", "Jannis", "Janos", "Janus", "Janusz", "Jaro", "Jaron", "Jaroslav", "Jaroslaw", "Jens", "Jens-Peter", "Jens-Uwe", "Jerzy", "Jiri", "Joachim", "Jobst", "Jochem", "Jochen", "Joel", "Joerg", "Johan", "Johann", "Johannes", "John", "Jona", "Jonah", "Jonas", "Jonathan", "Jordan", "Jorge", "Joris", "Jose", "Josef", "Joseph", "Josip", "Jost", "José", "Jovan", "Jozef", "Joël", "Juan", "Juergen", "Julian", "Julius", "Juri", "Jurij", "Justus", "Jörg", "Jörg-Peter", "Jörgen", "Jörn", "Jürgen", "Kaan", "Kai-Uwe", "Kamil", "Karim", "Karl", "Karl Heinz", "Karl-August", "Karl-Dieter", "Karl-Ernst", "Karl-Friedrich", "Karl-Georg", "Karl-Hans", "Karl-Heinrich", "Karl-Heinz", "Karl-Hermann", "Karl-Josef", "Karl-Jürgen", "Karl-Ludwig", "Karl-Otto", "Karl-Peter", "Karl-Werner", "Karl-Wilhelm", "Karlfried", "Karlheinz", "Karsten", "Kasimir", "Kaspar", "Kay-Uwe", "Kaya", "Kazim", "Kemal", "Kenan", "Kenneth", "Kerem", "Kevin", "Kian", "Kilian", "Kim", "Kirill", "Kiyan", "Kiyanis", "Klaas", "Klaus", "Klaus Dieter", "Klaus Peter", "Klaus-D.", "Klaus-Dieter", "Klaus-Günter", "Klaus-Jürgen", "Klaus-Michael", "Klaus-Peter", "Klaus-Ulrich", "Klaus-Werner", "Klemens", "Knud", "Knut", "Konrad", "Konstantin", "Konstantinos", "Korbinian", "Kornelius", "Kristian", "Krzysztof", "Kunibert", "Kuno", "Kurt", "Kyrill", "Ladislaus", "Lambert", "Lars", "Lasse", "Laszlo", "Laurenz", "Leander", "Leandro", "Leano", "Leif", "Lenn", "Lennard", "Lennart", "Lennox", "Lenny", "Leo", "Leon", "Leonard", "Leonardo", "Leonhard", "Leonid", "Leopold", "Leszek", "Levi", "Levin", "Levis", "Liam", "Lian", "Lias", "Lino", "Linus", "Lio", "Lorenz", "Lorenzo", "Lothar", "Lou", "Louis", "Luan", "Luca", "Luciano", "Ludger", "Ludwig", "Luigi", "Luis", "Luka", "Lukas", "Lutz", "Mads", "Magnus", "Mahmoud", "Mahmut", "Maik", "Maksym", "Malek", "Malik", "Malte", "Manfred", "Manuel", "Marc", "Marcel", "Marco", "Marcus", "Marek", "Marian", "Marijan", "Mario", "Marius", "Mariusz", "Mark", "Marko", "Markus", "Marlin", "Marlon", "Marten", "Martin", "Marvin", "Massimo", "Mateo", "Mathias", "Mato", "Mats", "Matteo", "Mattheo", "Matthias", "Matthäus", "Mattias", "Matts", "Matvii", "Maurice", "Maurizio", "Max", "Maxim", "Maximilian", "Maximilien", "Mehdi", "Mehmet", "Meik", "Meinhard", "Meinolf", "Meinrad", "Mesut", "Metin", "Micha", "Michael", "Michail", "Michel", "Miguel", "Mijo", "Mika", "Mike", "Mikhail", "Miko", "Milan", "Milo", "Milos", "Miodrag", "Mirac", "Miran", "Miraç", "Mirco", "Mirko", "Miro", "Miroslav", "Miroslaw", "Misha", "Mohamed", "Mohammad", "Mohammed", "Moritz", "Muhammad", "Muhammed", "Muharrem", "Murat", "Mustafa", "Muzaffer", "Nazar", "Necati", "Nick", "Niclas", "Nico", "Nicola", "Nicolai", "Nicolas", "Nicolaus", "Niels", "Niki", "Nikita", "Niklas", "Niko", "Nikola", "Nikolai", "Nikolaj", "Nikolaos", "Nikolas", "Nikolaus", "Nils", "Noah", "Noor", "Norbert", "Norman", "Nour", "Nurettin", "Nuri", "Olaf", "Ole", "Oleg", "Oleksandr", "Oleksii", "Oliver", "Omar", "Orhan", "Ortwin", "Oscar", "Oskar", "Osman", "Oswald", "Oswin", "Otfried", "Othmar", "Otmar", "Ottfried", "Ottmar", "Otto", "Ottokar", "Ottomar", "Paolo", "Pascal", "Pasquale", "Patric", "Patrick", "Patrik", "Paul", "Paul-Gerhard", "Paul-Heinz", "Paulo", "Pavel", "Pawel", "Pedro", "Peer", "Pero", "Petar", "Peter", "Peter-Michael", "Petros", "Philip", "Philipp", "Philippe", "Phillip", "Pierre", "Pietro", "Piotr", "Pirmin", "Pius", "Rafael", "Raik", "Raimund", "Rainer", "Ralf", "Ralf-Dieter", "Ralf-Peter", "Ralph", "Ramazan", "Ramon", "Randolf", "Raphael", "Raymond", "Raymund", "Recep", "Reginald", "Reimar", "Reimer", "Reimund", "Reinald", "Reiner", "Reinhard", "Reinhardt", "Reinhart", "Reinhold", "Remo", "Renato", "Rene", "René", "Reza", "Ricardo", "Richard", "Rico", "Rigo", "Riza", "Robby", "Robert", "Roberto", "Robin", "Rocco", "Rochus", "Roderich", "Roger", "Roland", "Rolf", "Rolf-Dieter", "Rolf-Peter", "Roman", "Romuald", "Ron", "Ronald", "Ronny", "Rouven", "Roy", "Ruben", "Rudi", "Rudolf", "Rudolph", "Rupert", "Ryszard", "Rüdiger", "Saban", "Sabri", "Sacha", "Sahin", "Salih", "Salvatore", "Sami", "Samir", "Samuel", "Sandor", "Sandro", "Sascha", "Sasha", "Sebastian", "Sebastiano", "Sedat", "Selim", "Senol", "Sepp", "Serge", "Sergei", "Sergej", "Sergio", "Severin", "Siegbert", "Siegfried", "Sieghard", "Siegmar", "Siegmund", "Siegward", "Sigfried", "Sigismund", "Sigmar", "Sigmund", "Sigurd", "Silvester", "Silvio", "Simon", "Simone", "Slavko", "Slawomir", "Slobodan", "Stanislaus", "Stanislav", "Stanislaw", "Stavros", "Stefan", "Stefano", "Steffen", "Stephan", "Stephen", "Steve", "Steven", "Stjepan", "Sven", "Swen", "Sylvester", "Sylvio", "Sönke", "Sören", "Sükrü", "Süleyman", "Tadeusz", "Tassilo", "Taylor", "Thaddäus", "Theo", "Theobald", "Theodor", "Theodoros", "Thiago", "Thies", "Thilo", "Thomas", "Thoralf", "Thorben", "Thorsten", "Tiago", "Tibor", "Till", "Tillmann", "Tilman", "Tilmann", "Tilo", "Tim", "Timm", "Timo", "Tino", "Tobias", "Tom", "Tomas", "Tomasz", "Tomislav", "Toni", "Tony", "Toralf", "Torben", "Torsten", "Traugott", "Udo", "Ulf", "Uli", "Ullrich", "Ulrich", "Urban", "Urs", "Utz", "Uwe", "Vadim", "Valentin", "Valerij", "Vassilios", "Veit", "Veli", "Victor", "Viktor", "Vincent", "Vincenzo", "Vinko", "Vinzenz", "Vitali", "Vito", "Vittorio", "Vitus", "Vladimir", "Vlado", "Volker", "Volkhard", "Volkmar", "Waldemar", "Walfried", "Walter", "Walther", "Wenzel", "Werner", "Wieland", "Wieslaw", "Wigbert", "Wilfried", "Wilhelm", "Willfried", "Willi", "William", "Willibald", "Willibert", "Willy", "Winfried", "Witold", "Wladimir", "Wojciech", "Woldemar", "Wolf", "Wolf-Dieter", "Wolf-Dietrich", "Wolf-Rüdiger", "Wolfgang", "Wolfhard", "Wolfram", "Wulf", "Xaver", "Yanic", "Yann", "Yannick", "Yannis", "Yasin", "Yassine", "Yilmaz", "Yousef", "Youssef", "Yuki", "Yusuf", "Zbigniew", "Zdravko", "Zeki", "Zeljko", "Zenon", "Zlatko", "Zoltan", "Zoran", "Ömer", "İbrahim"].map(nameKey));
 function classifyWord(s){let k=nameKey(s),f=femaleNames.has(k),m=maleNames.has(k);if(f===m)return '?';return f?'w':'m'}
 function guessGender(name,order='auto'){let n=name.trim(),tokens=n.split(/\s+/),given;if(n.includes(','))given=n.split(',').slice(1).join(',').trim().split(/\s+/)[0];else if(order==='last')given=tokens[1]||tokens[0];else if(order==='auto'&&tokens.length>1&&classifyWord(tokens[0])==='?'&&classifyWord(tokens.at(-1))!=='?'&&!femaleNames.has(nameKey(tokens[0]))&&!maleNames.has(nameKey(tokens[0])))given=tokens.at(-1);else given=tokens[0];if(!given)return '?';let words=given.split(/[-‐‑]/),k=words.map(classifyWord);return k.every(v=>v===k[0])?k[0]:'?'}
 let editingConnection=null,chosen=new Set(),connectionType='pair';
-function renderConnections(){let box=$('connections');box.replaceChildren();if(!connections.length){let s=document.createElement('small');s.textContent='Noch keine Wunschpaare oder Gruppen.';box.append(s)}for(let c of connections){let div=document.createElement('div');div.className='group-card';let t=document.createElement('span');t.textContent=(c.type==='pair'?'Paar: ':'Gruppe: ')+c.ids.map(nameOf).join(' · ');let b=document.createElement('button');b.textContent='Ändern';b.onclick=()=>openConnection(c.type,c);let x=document.createElement('button');x.textContent='×';x.title='Wunsch entfernen';x.onclick=()=>{connections=connections.filter(a=>a!==c);renderConnections()};div.append(t,b,x);box.append(div)}}
-function openConnection(type,c=null){if(students.filter(s=>s.name.trim()).length<(type==='pair'?2:3)){status('classStatus','Bitte zuerst genügend Kindernamen eintragen.',true);return}connectionType=type;editingConnection=c;chosen=new Set(c?.ids||[]);$('connectionTitle').textContent=type==='pair'?'Wunschpaar auswählen':'Wunschgruppe auswählen';$('connectionHint').textContent=type==='pair'?'Genau zwei Kinder auswählen. Ein Kind kann nur einem festen Wunschpaar angehören.':'Mindestens drei Kinder auswählen. Die Gruppe darf auch bestehende Wunschpaare enthalten.';$('connectionSearch').value='';status('connectionError','');renderChoices();$('connectionDialog').showModal()}
-function renderChoices(){let box=$('connectionChoices'),q=norm($('connectionSearch').value);box.replaceChildren();let unavailable=new Set(connections.filter(c=>c.type==='pair'&&c!==editingConnection).flatMap(c=>c.ids));for(let s of students.filter(s=>s.name.trim()&&norm(s.name).includes(q))){let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=chosen.has(s.id);c.disabled=connectionType==='pair'&&unavailable.has(s.id);c.onchange=()=>{if(c.checked&&connectionType==='pair'&&chosen.size>=2){c.checked=false;status('connectionError','Für ein Wunschpaar genau zwei Kinder auswählen.',true);return}c.checked?chosen.add(s.id):chosen.delete(s.id);$('chosenCount').textContent=chosen.size+' ausgewählt';status('connectionError','')};l.append(c,document.createTextNode(s.name+(c.disabled?' (hat bereits ein Paar)':'')));box.append(l)}$('chosenCount').textContent=chosen.size+' ausgewählt'}
-$('connectionSearch').oninput=renderChoices;$('addPair').onclick=()=>openConnection('pair');$('addGroup').onclick=()=>openConnection('group');$('cancelConnection').onclick=()=>$('connectionDialog').close();$('commitConnection').onclick=()=>{if(connectionType==='pair'?chosen.size!==2:chosen.size<3){status('connectionError',connectionType==='pair'?'Genau zwei Kinder auswählen.':'Mindestens drei Kinder auswählen.',true);return}let c={id:editingConnection?.id||uid(),type:connectionType,ids:[...chosen]};if(editingConnection)connections=connections.map(a=>a===editingConnection?c:a);else connections.push(c);$('connectionDialog').close();renderConnections()};
-function beside(p,q){if(!p||!q)return false;if(p.d===q.d)return true;let a=p.d.angle*Math.PI/180,b=q.d.angle*Math.PI/180;if(Math.abs(Math.sin(a-b))>.1)return false;let dx=q.x-p.x,dy=q.y-p.y,along=Math.abs(dx*Math.cos(a)+dy*Math.sin(a)),across=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));let unit=(dimensions(p.d)[0]/p.d.n+dimensions(q.d)[0]/q.d.n)/2;return along>=unit*.65&&along<=unit*1.65&&across<=unit*.40}
-function reportAssignments(prefix=''){let places=slots(),loc=new Map();for(let p of places){let id=p.d.occupants[p.i];if(id)loc.set(id,p)}let kids=students.filter(s=>s.name.trim()),pairs=connections.filter(c=>c.type==='pair'),groups=connections.filter(c=>c.type==='group');let failed=pairs.filter(c=>!beside(loc.get(c.ids[0]),loc.get(c.ids[1])));let far=groups.filter(c=>{let ps=c.ids.map(id=>loc.get(id));if(ps.some(p=>!p))return true;let reached=new Set([0]);for(let i=0;i<ps.length;i++)for(let j of [...reached])for(let k=0;k<ps.length;k++)if(Math.hypot(ps[j].x-ps[k].x,ps[j].y-ps[k].y)<=155)reached.add(k);return reached.size!==ps.length});let missing=kids.filter(s=>!loc.has(s.id)),min=Math.min(...places.map(p=>p.x)),max=Math.max(...places.map(p=>p.x));let interior=$('quiet').checked?kids.filter(s=>{let p=loc.get(s.id);return (s.talk||s.distract)&&p&&p.d.n===2&&p.x>min+85&&p.x<max-85}):[];let msg=prefix+`${kids.length-missing.length} von ${kids.length} Kindern platziert.\n${pairs.length-failed.length} von ${pairs.length} Wunschpaaren nebeneinander.`;if(groups.length)msg+=`\n${groups.length-far.length} von ${groups.length} Gruppen räumlich zusammenhängend.`;if(failed.length)msg+='\nNicht nebeneinander: '+failed.map(c=>c.ids.map(nameOf).join(' / ')).join('; ');if(far.length)msg+='\nVerteilte Gruppen: '+far.map(c=>c.ids.map(nameOf).join(' / ')).join('; ');if(missing.length)msg+='\nOhne Platz: '+missing.map(s=>s.name).join(', ');if(interior.length)msg+='\nMarkierte Kinder ohne Einzel-/Randplatz: '+interior.map(s=>s.name).join(', ');status('assignmentStatus',msg,!!(failed.length||far.length||missing.length||interior.length))}
-function optimize(){let kids=students.filter(s=>s.name.trim()),places=slots();if(!kids.length||!places.length){status('assignmentStatus','Bitte zuerst Kinder und Tische hinzufügen.',true);return}let n=kids.length,P=places.length,m=Math.max(P,n),idIndex=new Map(kids.map((s,i)=>[s.id,i])),pairs=connections.filter(c=>c.type==='pair').map(c=>c.ids.map(id=>idIndex.get(id))).filter(c=>c.every(i=>i!==undefined)),groups=connections.filter(c=>c.type==='group').map(c=>c.ids.map(id=>idIndex.get(id)).filter(i=>i!==undefined));let gp=[];for(let g of groups)for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)gp.push([g[i],g[j],1/Math.max(1,g.length-1)]);let distances=places.map(p=>places.map(q=>Math.hypot(p.x-q.x,p.y-q.y))),near=places.map(p=>places.map(q=>beside(p,q))),doubles=[],edges=[];for(let i=0;i<P;i++)for(let j=i+1;j<P;j++){if(places[i].d===places[j].d)doubles.push([i,j]);if(near[i][j])edges.push([i,j])}let sideMin=Math.min(...places.map(p=>p.x)),sideMax=Math.max(...places.map(p=>p.x)),top=Math.min(...places.map(p=>p.y)),bottom=Math.max(...places.map(p=>p.y)),quiet=$('quiet').checked,mix=$('mix').checked,front=$('front').checked;let penalties=kids.map(s=>places.map(p=>(quiet&&(s.talk||s.distract)?p.d.n===1?0:p.x<=sideMin+85||p.x>=sideMax-85?3:14:0)+(front&&s.front?22*(bottom-p.y)/Math.max(1,bottom-top):0)));
-function score(a){let at=Array(n);for(let i=0;i<m;i++)if(a[i]>=0)at[a[i]]=i;let v=0;for(let [i,j] of pairs){let x=at[i],y=at[j];if(x>=P||y>=P)v+=18000;else if(!near[x][y])v+=10000+distances[x][y]/5;else if(places[x].d!==places[y].d)v+=4}for(let [i,j,w] of gp){let x=at[i],y=at[j];v+=(x>=P||y>=P?100:distances[x][y]/6)*w}for(let i=0;i<n;i++)v+=at[i]>=P?500:penalties[i][at[i]];for(let [i,j] of doubles){let a1=kids[a[i]],b=kids[a[j]];if(!a1||!b)continue;if(mix&&['w','m'].includes(a1.gender)&&a1.gender===b.gender)v+=6;if(quiet&&(a1.talk||a1.distract)&&(b.talk||b.distract))v+=15}return v}
-function initial(){let a=Array(m).fill(-1),used=new Set();let options=shuffle(edges.slice());options.sort((u,v)=>Number(places[v[0]].d===places[v[1]].d)-Number(places[u[0]].d===places[u[1]].d));for(let [i,j] of shuffle(pairs.slice())){let edge=options.find(([x,y])=>a[x]===-1&&a[y]===-1);if(edge){let [x,y]=edge;if(Math.random()<.5)[x,y]=[y,x];a[x]=i;a[y]=j;used.add(i);used.add(j)}}let rest=shuffle(Array.from({length:n},(_,i)=>i).filter(i=>!used.has(i))),free=shuffle(a.map((k,i)=>k===-1?i:-1).filter(i=>i>=0));rest.forEach((k,i)=>a[free[i]]=k);return a}
-let best=null,bestScore=Infinity,runs=m>90?5:12,steps=Math.min(9000,Math.max(1800,m*170));for(let r=0;r<runs;r++){let a=initial(),v=score(a);if(v<bestScore){best=a.slice();bestScore=v}for(let t=0;t<steps;t++){let i=Math.floor(Math.random()*m),j=Math.floor(Math.random()*m);if(i===j||a[i]===a[j])continue;let swaps=[[i,j]]; // permit whole pair swaps so paired children can move together
-if(t%3===0&&i<P&&j<P){let pi=doubles.find(e=>e.includes(i)),pj=doubles.find(e=>e.includes(j));if(pi&&pj&&pi!==pj)swaps.push([pi.find(x=>x!==i),pj.find(x=>x!==j)])}for(let [x,y] of swaps)[a[x],a[y]]=[a[y],a[x]];let nv=score(a),temp=140*Math.pow(.002,t/steps);if(nv<=v||Math.random()<Math.exp((v-nv)/temp)){v=nv;if(v<bestScore){best=a.slice();bestScore=v}}else for(let [x,y] of swaps)[a[x],a[y]]=[a[y],a[x]]}}desks.forEach(d=>d.occupants.fill(null));places.forEach((p,i)=>{if(best[i]>=0)p.d.occupants[p.i]=kids[best[i]].id});setMode('students');draw();reportAssignments()}
-$('assign').onclick=optimize;
+const connectionLabels={
+ pair:{label:'Wunschpaar',title:'Wunschpaar auswählen',hint:'Genau zwei Kinder auswählen. Ein Kind kann nur einem festen Wunschpaar angehören.'},
+ group:{label:'Gruppe',title:'Wunschgruppe auswählen',hint:'Mindestens drei Kinder auswählen. Die Gruppe darf auch bestehende Wunschpaare enthalten.'},
+ apart:{label:'Nicht nebeneinander',title:'Nicht nebeneinander',hint:'Wähle zwei Kinder, die keine Nachbarplätze bekommen dürfen. Ein Kind kann in mehreren Trennregeln vorkommen.'}
+};
+function renderConnections(){
+ scheduleSaveState();
+ const box=$('connections');
+ box.replaceChildren();
+ if(!connections.length){
+   const empty=document.createElement('small');
+   empty.textContent='Noch keine Wunschpaare, Gruppen oder Trennregeln.';
+   box.append(empty);
+ }
+ for(const rule of connections){
+   const card=document.createElement('div');
+   card.className='group-card';
+   const label=document.createElement('span');
+   label.textContent=connectionLabels[rule.type].label+': '+rule.ids.map(nameOf).join(' · ');
+   const change=document.createElement('button');
+   change.textContent='Ändern';
+   change.onclick=()=>openConnection(rule.type,rule);
+   const remove=document.createElement('button');
+   remove.textContent='×';
+   remove.title='Eintrag entfernen';
+   remove.onclick=()=>{
+     connections=connections.filter(entry=>entry!==rule);
+     renderConnections();
+     if(desks.some(d=>d.occupants.some(Boolean)))reportAssignments();
+   };
+   card.append(label,change,remove);
+   box.append(card);
+ }
+}
+function openConnection(type,rule=null){
+ if(students.filter(s=>s.name.trim()).length<(type==='group'?3:2)){
+   status('classStatus','Bitte zuerst genügend Kindernamen eintragen.',true);
+   return;
+ }
+ connectionType=type;
+ editingConnection=rule;
+ chosen=new Set(rule?.ids||[]);
+ $('connectionTitle').textContent=connectionLabels[type].title;
+ $('connectionHint').textContent=connectionLabels[type].hint;
+ $('connectionSearch').value='';
+ status('connectionError','');
+ renderChoices();
+ $('connectionDialog').showModal();
+}
+function renderChoices(){
+ const box=$('connectionChoices'),query=norm($('connectionSearch').value);
+ box.replaceChildren();
+ const alreadyPaired=new Set(connections.filter(c=>c.type==='pair'&&c!==editingConnection).flatMap(c=>c.ids));
+ for(const student of students.filter(s=>s.name.trim()&&norm(s.name).includes(query))){
+   const label=document.createElement('label');
+   const checkbox=document.createElement('input');
+   checkbox.type='checkbox';
+   checkbox.checked=chosen.has(student.id);
+   checkbox.disabled=connectionType==='pair'&&alreadyPaired.has(student.id);
+   checkbox.onchange=()=>{
+     if(checkbox.checked&&connectionType!=='group'&&chosen.size>=2){
+       checkbox.checked=false;
+       status('connectionError','Genau zwei Kinder auswählen.',true);
+       return;
+     }
+     if(checkbox.checked)chosen.add(student.id);
+     else chosen.delete(student.id);
+     $('chosenCount').textContent=chosen.size+' ausgewählt';
+     status('connectionError','');
+   };
+   label.append(checkbox,document.createTextNode(student.name+(checkbox.disabled?' (hat bereits ein Paar)':'')));
+   box.append(label);
+ }
+ $('chosenCount').textContent=chosen.size+' ausgewählt';
+}
+$('connectionSearch').oninput=renderChoices;
+$('addPair').onclick=()=>openConnection('pair');
+$('addGroup').onclick=()=>openConnection('group');
+$('addSeparation').onclick=()=>openConnection('apart');
+$('cancelConnection').onclick=()=>$('connectionDialog').close();
+$('commitConnection').onclick=()=>{
+ const group=connectionType==='group';
+ if(group?chosen.size<3:chosen.size!==2){
+   status('connectionError',group?'Mindestens drei Kinder auswählen.':'Genau zwei Kinder auswählen.',true);
+   return;
+ }
+ if(connectionType==='apart'&&connections.some(c=>c.type==='apart'&&c!==editingConnection&&c.ids.every(id=>chosen.has(id)))){
+   status('connectionError','Diese Trennregel gibt es bereits.',true);
+   return;
+ }
+ const rule={id:editingConnection?.id||uid(),type:connectionType,ids:[...chosen]};
+ if(editingConnection)connections=connections.map(c=>c===editingConnection?rule:c);
+ else connections.push(rule);
+ $('connectionDialog').close();
+ renderConnections();
+ if(rule.type==='apart'&&desks.some(d=>d.occupants.some(Boolean)))reportAssignments();
+};
+function beside(p,q,angleTolerance=.1){if(!p||!q)return false;if(p.d===q.d)return true;let a=p.d.angle*Math.PI/180,b=q.d.angle*Math.PI/180;if(Math.abs(Math.sin(a-b))>angleTolerance)return false;let dx=q.x-p.x,dy=q.y-p.y,along=Math.abs(dx*Math.cos(a)+dy*Math.sin(a)),across=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));let unit=(dimensions(p.d)[0]/p.d.n+dimensions(q.d)[0]/q.d.n)/2;return along>=unit*.65&&along<=unit*1.65&&across<=unit*.40}
+function separationNeighbors(p,q){
+ // A neighboring desk can be tilted up to 30° relative to the other desk.
+ return beside(p,q,.500001)||beside(q,p,.500001);
+}
+function separationConflicts(places=slots()){
+ const rules=connections.filter(rule=>rule.type==='apart');
+ if(!rules.length)return [];
+ const locations=new Map(places.map(place=>[place.d.occupants[place.i],place]));
+ return rules.filter(({ids:[first,second]})=>separationNeighbors(locations.get(first),locations.get(second)));
+}
+function describeRules(rules){
+ return rules.map(rule=>rule.ids.map(nameOf).join(' / ')).join('; ');
+}
+function newSeparationConflicts(previous){
+ return separationConflicts().filter(rule=>!previous.includes(rule));
+}
+function reportAssignments(prefix=''){let places=slots(),loc=new Map();for(let p of places){let id=p.d.occupants[p.i];if(id)loc.set(id,p)}let kids=students.filter(s=>s.name.trim()),pairs=connections.filter(c=>c.type==='pair'),groups=connections.filter(c=>c.type==='group');const violations=separationConflicts(places);let failed=pairs.filter(c=>!beside(loc.get(c.ids[0]),loc.get(c.ids[1])));let far=groups.filter(c=>{let ps=c.ids.map(id=>loc.get(id));if(ps.some(p=>!p))return true;let reached=new Set([0]);for(let i=0;i<ps.length;i++)for(let j of [...reached])for(let k=0;k<ps.length;k++)if(Math.hypot(ps[j].x-ps[k].x,ps[j].y-ps[k].y)<=155)reached.add(k);return reached.size!==ps.length});let missing=kids.filter(s=>!loc.has(s.id)),min=Math.min(...places.map(p=>p.x)),max=Math.max(...places.map(p=>p.x));let interior=$('quiet').checked?kids.filter(s=>{let p=loc.get(s.id);return (s.talk||s.distract)&&p&&p.d.n===2&&p.x>min+85&&p.x<max-85}):[];let msg=prefix+`${kids.length-missing.length} von ${kids.length} Kindern platziert.\n${pairs.length-failed.length} von ${pairs.length} Wunschpaaren nebeneinander.`;if(groups.length)msg+=`\n${groups.length-far.length} von ${groups.length} Gruppen räumlich zusammenhängend.`;if(violations.length)msg+='\nTrennregel verletzt: '+describeRules(violations)+'. Bitte die Sitzordnung neu erstellen.';if(failed.length)msg+='\nWunschpaare ohne Nachbarplätze: '+failed.map(c=>c.ids.map(nameOf).join(' / ')).join('; ');if(far.length)msg+='\nVerteilte Gruppen: '+far.map(c=>c.ids.map(nameOf).join(' / ')).join('; ');if(missing.length)msg+='\nOhne Platz: '+missing.map(s=>s.name).join(', ');if(interior.length)msg+='\nMarkierte Kinder ohne Einzel-/Randplatz: '+interior.map(s=>s.name).join(', ');status('assignmentStatus',msg,!!(violations.length||failed.length||far.length||missing.length||interior.length))}
+function optimize(){let kids=students.filter(s=>s.name.trim()),places=slots();if(!kids.length||!places.length){status('assignmentStatus','Bitte zuerst Kinder und Tische hinzufügen.',true);return}let n=kids.length,P=places.length,m=Math.max(P,n+places.filter(({d,i})=>d.fixed[i]&&!nameOf(d.occupants[i]).trim()).length),idIndex=new Map(kids.map((s,i)=>[s.id,i])),pairs=connections.filter(c=>c.type==='pair').map(c=>c.ids.map(id=>idIndex.get(id))).filter(c=>c.every(i=>i!==undefined)),groups=connections.filter(c=>c.type==='group').map(c=>c.ids.map(id=>idIndex.get(id)).filter(i=>i!==undefined));let gp=[];for(let g of groups)for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)gp.push([g[i],g[j],1/Math.max(1,g.length-1)]);let distances=places.map(p=>places.map(q=>Math.hypot(p.x-q.x,p.y-q.y))),near=places.map(p=>places.map(q=>beside(p,q))),doubles=[],edges=[];for(let i=0;i<P;i++)for(let j=i+1;j<P;j++){if(places[i].d===places[j].d)doubles.push([i,j]);if(near[i][j])edges.push([i,j])}let sideMin=Math.min(...places.map(p=>p.x)),sideMax=Math.max(...places.map(p=>p.x)),top=Math.min(...places.map(p=>p.y)),bottom=Math.max(...places.map(p=>p.y)),quiet=$('quiet').checked,mix=$('mix').checked,front=$('front').checked;let penalties=kids.map(s=>places.map(p=>(quiet&&(s.talk||s.distract)?p.d.n===1?0:p.x<=sideMin+85||p.x>=sideMax-85?3:14:0)+(front&&s.front?22*(bottom-p.y)/Math.max(1,bottom-top):0)));
+const fixedConflicts=separationConflicts(places.filter(({d,i})=>d.fixed[i]));
+if(fixedConflicts.length){
+ status('assignmentStatus','Fixierungen widersprechen einer Trennregel: '+describeRules(fixedConflicts)+'. Bitte mindestens eine der betroffenen Fixierungen lösen.',true);
+ return;
+}
+const forbiddenChildren=connections.filter(rule=>rule.type==='apart').map(rule=>rule.ids.map(id=>idIndex.get(id))).filter(pair=>pair.every(i=>i!==undefined));
+const mustSeparate=forbiddenChildren.length?places.map(p=>places.map(q=>p!==q&&separationNeighbors(p,q))):[];
+const separationPenalty=1+pairs.length*18000+gp.length*250+n*500+doubles.length*21;
+function score(a){let at=Array(n);for(let i=0;i<m;i++)if(a[i]>=0)at[a[i]]=i;let v=0;
+ for(const [first,second] of forbiddenChildren){
+   if(mustSeparate[at[first]]?.[at[second]])v+=separationPenalty;
+ }
+ for(let [i,j] of pairs){let x=at[i],y=at[j];if(x>=P||y>=P)v+=18000;else if(!near[x][y])v+=10000+distances[x][y]/5;else if(places[x].d!==places[y].d)v+=4}for(let [i,j,w] of gp){let x=at[i],y=at[j];v+=(x>=P||y>=P?100:distances[x][y]/6)*w}for(let i=0;i<n;i++)v+=at[i]>=P?500:penalties[i][at[i]];for(let [i,j] of doubles){let a1=kids[a[i]],b=kids[a[j]];if(!a1||!b)continue;if(mix&&['w','m'].includes(a1.gender)&&a1.gender===b.gender)v+=6;if(quiet&&(a1.talk||a1.distract)&&(b.talk||b.distract))v+=15}return v}
+const fixedPlaces=new Set();
+const fixedChildren=new Map();
+const starting=Array(m).fill(-1);
+places.forEach(({d,i},index)=>{
+ if(!d.fixed[i])return;
+ fixedPlaces.add(index);
+ const child=idIndex.get(d.occupants[i]);
+ if(child!==undefined){
+   starting[index]=child;
+   fixedChildren.set(child,index);
+ }
+});
+const movable=Array.from({length:m},(_,i)=>i).filter(i=>!fixedPlaces.has(i));
+function initial(){
+ const arrangement=starting.slice();
+ const used=new Set(fixedChildren.keys());
+ const isFree=i=>!fixedPlaces.has(i)&&arrangement[i]===-1;
+ const options=shuffle(edges.slice());
+ options.sort(([x,y],[u,v])=>Number(places[u].d===places[v].d)-Number(places[x].d===places[y].d));
+ const orderedPairs=shuffle(pairs.slice()).sort((a,b)=>
+   Number(b.some(child=>fixedChildren.has(child)))-Number(a.some(child=>fixedChildren.has(child))));
+ for(const [first,second] of orderedPairs){
+   const firstPlace=fixedChildren.get(first),secondPlace=fixedChildren.get(second);
+   if(firstPlace!==undefined&&secondPlace!==undefined)continue;
+   if(firstPlace!==undefined||secondPlace!==undefined){
+     const fixedPlace=firstPlace??secondPlace;
+     const child=firstPlace===undefined?first:second;
+     const edge=options.find(([x,y])=>(x===fixedPlace&&isFree(y))||(y===fixedPlace&&isFree(x)));
+     if(edge){
+       arrangement[edge.find(i=>i!==fixedPlace)]=child;
+       used.add(child);
+     }
+     continue;
+   }
+   const edge=options.find(([x,y])=>isFree(x)&&isFree(y));
+   if(edge){
+     let [x,y]=edge;
+     if(Math.random()<.5)[x,y]=[y,x];
+     arrangement[x]=first;
+     arrangement[y]=second;
+     used.add(first);
+     used.add(second);
+   }
+ }
+ const remaining=shuffle(Array.from({length:n},(_,i)=>i).filter(i=>!used.has(i)));
+ const free=shuffle(movable.filter(isFree));
+ remaining.forEach((child,i)=>{arrangement[free[i]]=child});
+ return arrangement;
+}
+let best=null,bestScore=Infinity;
+const runs=movable.length<2?1:m>90?5:12;
+const steps=movable.length<2?0:Math.min(9000,Math.max(1800,m*170));
+const secondSeat=new Map(doubles.flatMap(([i,j])=>[[i,j],[j,i]]));
+for(let r=0;r<runs;r++){
+ const arrangement=initial();
+ let cost=score(arrangement);
+ if(cost<bestScore){best=arrangement.slice();bestScore=cost}
+ for(let step=0;step<steps;step++){
+   const i=movable[Math.floor(Math.random()*movable.length)];
+   const j=movable[Math.floor(Math.random()*movable.length)];
+   if(i===j||arrangement[i]===arrangement[j])continue;
+   const swaps=[[i,j]];
+   const a=secondSeat.get(i),b=secondSeat.get(j);
+   if(step%3===0&&a!==undefined&&b!==undefined&&a!==j&&!fixedPlaces.has(a)&&!fixedPlaces.has(b)){
+     swaps.push([a,b]);
+   }
+   for(const [x,y] of swaps)[arrangement[x],arrangement[y]]=[arrangement[y],arrangement[x]];
+   const nextCost=score(arrangement);
+   const temperature=140*Math.pow(.002,step/steps);
+   if(nextCost<=cost||Math.random()<Math.exp((cost-nextCost)/temperature)){
+     cost=nextCost;
+     if(cost<bestScore){best=arrangement.slice();bestScore=cost}
+   }else{
+     for(const [x,y] of swaps)[arrangement[x],arrangement[y]]=[arrangement[y],arrangement[x]];
+   }
+ }
+}
+// Only commit compatible neighbors, even when the search could not seat everyone.
+const incompatible=Array.from({length:n},()=>new Set());
+for(const [first,second] of forbiddenChildren){
+ incompatible[first].add(second);
+ incompatible[second].add(first);
+}
+const committed=starting.slice(0,P);
+const assigned=new Set(fixedChildren.keys());
+const fits=(child,seat)=>committed.every((other,index)=>
+ other<0||!incompatible[child].has(other)||!mustSeparate[seat][index]);
+for(const i of movable){
+ if(i>=P)break;
+ const child=best[i];
+ if(child>=0&&fits(child,i)){
+   committed[i]=child;
+   assigned.add(child);
+ }
+}
+for(let child=0;child<n;child++){
+ if(assigned.has(child))continue;
+ const seat=movable.find(i=>i<P&&committed[i]<0&&fits(child,i));
+ if(seat!==undefined)committed[seat]=child;
+}
+places.forEach(({d,i},index)=>{
+ if(!d.fixed[i])d.occupants[i]=kids[committed[index]]?.id||null;
+});
+closeSeat();
+setMode('students');
+draw();
+const placed=committed.filter(child=>child>=0).length;
+reportAssignments(forbiddenChildren.length&&placed<Math.min(n,P)?'Unter den Trennregeln wurden nicht für alle Kinder passende Plätze gefunden. ':'');
+}
+function jumpInEditor(id){
+ closeSeat();
+ const target=$(id);
+ target.scrollIntoView({block:'start'});
+ target.focus({preventScroll:true});
+}
+$('jumpRoster').onclick=()=>jumpInEditor('rosterSection');
+$('jumpPlan').onclick=()=>jumpInEditor('planWorkspace');
+$('assign').onclick=()=>{
+ optimize();
+ jumpInEditor('planWorkspace');
+};
 // Layout templates: only geometry, never student data.
 const TEMPLATE_KEY='sitzplan4.raumvorlagen';let templates=[];try{templates=JSON.parse(localStorage.getItem(TEMPLATE_KEY)||'[]');if(!Array.isArray(templates))templates=[]}catch{templates=[]}
 const ROOM_VIEW='teacher-bottom';
 // Older plans used a board at the top. Rotate the layout 180 degrees;
 // the new default chair side is already reversed, so keep desk angles and reverse seat indices.
-function adaptView(a,view){return a.map(d=>view===ROOM_VIEW?{...d}:{...d,x:1000-d.x,y:707.07-d.y,...(Array.isArray(d.occupants)?{occupants:[...d.occupants].reverse()}: {})})}
+function adaptView(a,view){return a.map(d=>view===ROOM_VIEW?{...d}:{...d,x:1000-d.x,y:707.07-d.y,...(Array.isArray(d.occupants)?{occupants:[...d.occupants].reverse()}: {}),...(Array.isArray(d.fixed)?{fixed:[...d.fixed].reverse()}: {})})}
 function geometry(){return desks.map(({n,x,y,angle,scale})=>({n,x,y,angle,scale:scale||1}))}function validGeometry(a){return Array.isArray(a)&&a.length<=300&&a.every(d=>d&&[1,2].includes(d.n)&&Number.isFinite(d.x)&&Number.isFinite(d.y)&&(!('angle'in d)||Number.isFinite(d.angle)))}function safeGeometry(a){return a.map(d=>({n:d.n,x:d.x,y:d.y,angle:Number(d.angle)||0,scale:clamp(Number(d.scale)||1,.25,1.4)}))}
 templates=templates.filter(t=>t&&typeof t.name==='string'&&validGeometry(t.desks)).map(t=>({name:t.name,view:ROOM_VIEW,desks:safeGeometry(adaptView(t.desks,t.view))}));
-function refreshTemplates(name=''){let s=$('templateList');s.replaceChildren(new Option(templates.length?'Vorlage auswählen':'Keine Vorlagen gespeichert',''));templates.forEach((t,i)=>s.add(new Option(t.name,String(i))));let ix=templates.findIndex(t=>t.name===name);s.value=ix<0?'':String(ix)}
+function refreshTemplates(name=''){
+ const index=templates.findIndex(template=>template.name===name);
+ for(const id of ['templateList','customLayoutList']){
+   const select=$(id);
+   select.replaceChildren(new Option(templates.length?'Vorlage auswählen':'Keine Vorlagen gespeichert',''));
+   templates.forEach((template,i)=>select.add(new Option(template.name,String(i))));
+   select.value=index<0?'':String(index);
+ }
+ $('loadCustomLayout').disabled=!templates.length;
+}
 function storeTemplates(){try{localStorage.setItem(TEMPLATE_KEY,JSON.stringify(templates));return true}catch{return false}}
 function downloadJSON(obj,name){let url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name.replace(/[\\/:*?"<>|]/g,'_')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-function saveTemplate(t){t={...t,view:ROOM_VIEW};let i=templates.findIndex(x=>norm(x.name)===norm(t.name));if(i>=0){if(!confirm('Gleichnamige Vorlage ersetzen?'))return false;templates[i]=t}else templates.push(t);let saved=storeTemplates();refreshTemplates(t.name);$('templateName').value=t.name;status('templateStatus',saved?'Vorlage gespeichert (ohne Namen).':'Vorlage nur in dieser Sitzung gespeichert. Bitte als Datei exportieren.',!saved);return true}
-$('saveTemplate').onclick=()=>{let name=$('templateName').value.trim();if(!name||!desks.length)return status('templateStatus','Bitte Vorlagennamen und mindestens einen Tisch eingeben.',true);saveTemplate({name,desks:geometry()})};
-function selectedTemplate(){let v=$('templateList').value;return v===''?null:templates[Number(v)]}
-$('applyTemplate').onclick=()=>{let t=selectedTemplate();if(!t)return status('templateStatus','Bitte eine Vorlage auswählen.',true);if(desks.length&&!confirm('Tischanordnung und Sitzplatzzuweisungen ersetzen? Die Klassenliste und Wunschgruppen bleiben erhalten.'))return;desks=t.desks.map(d=>({...newDesk(d.n,d.x,d.y),angle:d.angle,scale:d.scale}));desks.forEach(within);selected=null;closeSeat();setMode('tables');draw();status('assignmentStatus','');status('templateStatus','Raumvorlage geladen. Klassenliste bleibt erhalten.')};
+function saveTemplate({name,desks},statusId='templateStatus'){
+ const template={name,view:ROOM_VIEW,desks:safeGeometry(desks)};
+ const index=templates.findIndex(existing=>norm(existing.name)===norm(name));
+ if(index>=0){
+   if(!confirm('Gleichnamige Vorlage ersetzen?'))return;
+   templates[index]=template;
+ }else templates.push(template);
+ const saved=storeTemplates();
+ refreshTemplates(name);
+ $('templateName').value=name;
+ status(statusId,saved?'Tischanordnung als Vorlage gespeichert.':'Vorlage nur in dieser Sitzung gespeichert. Bitte als Datei exportieren.',!saved);
+}
+function saveCurrentLayout(nameInput,statusId){
+ const name=$(nameInput).value.trim();
+ if(!name||!desks.length){
+   status(statusId,'Bitte einen Vorlagennamen eingeben und mindestens einen Tisch hinzufügen.',true);
+   return;
+ }
+ saveTemplate({name,desks:geometry()},statusId);
+}
+$('saveTemplate').onclick=()=>saveCurrentLayout('templateName','templateStatus');
+$('saveLayoutForm').onsubmit=event=>{
+ event.preventDefault();
+ saveCurrentLayout('layoutTemplateName','layoutTemplateStatus');
+};
+function selectedTemplate(listId='templateList'){
+ const value=$(listId).value;
+ return value===''?null:templates[Number(value)];
+}
+$('applyTemplate').onclick=()=>{
+ const template=selectedTemplate();
+ if(!template)return status('templateStatus','Bitte eine Vorlage auswählen.',true);
+ if(replaceDeskLayout(template.desks))status('templateStatus','Raumvorlage geladen.');
+};
+$('loadCustomLayout').onclick=()=>{
+ const template=selectedTemplate('customLayoutList');
+ if(!template)return status('layoutTemplateStatus','Bitte eine Vorlage auswählen.',true);
+ if(replaceDeskLayout(template.desks))$('layoutDialog').close();
+};
 $('deleteTemplate').onclick=()=>{let t=selectedTemplate();if(!t||!confirm('Vorlage „'+t.name+'“ löschen?'))return;templates=templates.filter(a=>a!==t);let ok=storeTemplates();refreshTemplates();status('templateStatus',ok?'Vorlage gelöscht.':'Vorlage nur aus dieser Sitzung gelöscht.',!ok)};
 $('exportTemplate').onclick=()=>{let t=selectedTemplate()||{name:$('templateName').value.trim()||'Raumvorlage',desks:geometry()};if(!t.desks.length)return status('templateStatus','Keine Tische zum Exportieren.',true);downloadJSON({kind:'sitzplan-room',version:2,view:ROOM_VIEW,name:t.name,desks:safeGeometry(t.desks)},t.name)};
 $('importTemplate').onchange=async()=>{try{let f=$('importTemplate').files[0];if(!f)return;let o=JSON.parse(await f.text());if(o.kind!=='sitzplan-room'||!validGeometry(o.desks)||!o.desks.length||typeof o.name!=='string')throw Error('Keine gültige Raumvorlagendatei');saveTemplate({name:o.name,desks:safeGeometry(adaptView(o.desks,o.view))})}catch(e){status('templateStatus','Vorlage konnte nicht geöffnet werden: '+e.message,true)}finally{$('importTemplate').value=''}};
-// PDF.js is loaded only for PDF import; names stay on this device.
-let pdfLibrary;
-async function getPdfLibrary(){if(!pdfLibrary)pdfLibrary=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.mjs';return m}).catch(e=>{pdfLibrary=null;throw e});return pdfLibrary}
+// The hosted app serves the PDF and OCR assets itself. Keep CDN URLs for single-file use.
+const pdfAssetBase=location.protocol==='file:'?'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/':'./vendor/';
+const ocrAssetBase=location.protocol==='file:'?'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/':'./vendor/';
+let pdfLibrary,ocrLibrary;
+function getPdfLibrary(){
+ if(!pdfLibrary){
+   pdfLibrary=import(pdfAssetBase+'pdf.mjs').then(library=>{
+     library.GlobalWorkerOptions.workerSrc=new URL(pdfAssetBase+'pdf.worker.mjs',location.href).href;
+     return library;
+   }).catch(()=>{
+     pdfLibrary=null;
+     throw Error('Die PDF-Bibliothek konnte nicht geladen werden.');
+   });
+ }
+ return pdfLibrary;
+}
+function getOcrLibrary(){
+ if(!ocrLibrary){
+   ocrLibrary=new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     script.src=ocrAssetBase+'tesseract.min.js';
+     script.onload=()=>resolve(window.Tesseract);
+     script.onerror=()=>{
+       script.remove();
+       reject(Error('Die Texterkennung konnte nicht geladen werden.'));
+     };
+     document.head.append(script);
+   }).catch(error=>{
+     ocrLibrary=null;
+     throw error;
+   });
+ }
+ return ocrLibrary;
+}
+async function startOcrWorker(){
+ const {createWorker,OEM}=await getOcrLibrary();
+ const local=new URL('./vendor/',location.href).href;
+ const standalone=location.protocol==='file:';
+ return new Promise((resolve,reject)=>{
+   createWorker('deu',OEM.LSTM_ONLY,{
+     workerPath:new URL(ocrAssetBase+'worker.min.js',location.href).href,
+     workerBlobURL:standalone,
+     corePath:standalone?'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/':local,
+     langPath:standalone?'https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu@1.0.0/4.0.0_best_int':local,
+     cachePath:'sitzplan-ocr-deu-v1',
+     errorHandler:()=>reject(Error('Die Texterkennung konnte nicht gestartet werden.'))
+   }).then(resolve,reject);
+ });
+}
+async function readOcrPage(page,worker){
+ const base=page.getViewport({scale:1});
+ const scale=Math.min(3.2,2700/Math.max(base.width,base.height));
+ const viewport=page.getViewport({scale});
+ const canvas=document.createElement('canvas');
+ canvas.width=Math.ceil(viewport.width);
+ canvas.height=Math.ceil(viewport.height);
+ try{
+   await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport,background:'white'}).promise;
+   const {data}=await worker.recognize(canvas,{tessedit_pageseg_mode:'6'},{blocks:true,text:false});
+   const items=[];
+   for(const block of data.blocks||[])for(const paragraph of block.paragraphs)for(const line of paragraph.lines){
+     for(const word of line.words){
+       const {x0,y0,x1,y1}=word.bbox;
+       items.push({str:word.text,width:(x1-x0)/scale,height:(y1-y0)/scale,transform:[1,0,0,1,x0/scale,(viewport.height-line.bbox.y1)/scale]});
+     }
+   }
+   return rowsFromItems(items);
+ }finally{
+   canvas.width=0;
+   canvas.height=0;
+ }
+}
 function rowsFromItems(items){let sorted=items.filter(t=>t.str?.trim()&&Array.isArray(t.transform)).map(t=>({text:t.str.trim(),x:t.transform[4],y:t.transform[5],w:t.width||0,h:Math.abs(t.height||t.transform[3]||10)})).sort((a,b)=>b.y-a.y||a.x-b.x);let rows=[];for(let t of sorted){let r=rows.at(-1);if(!r||Math.abs(r.y-t.y)>Math.max(2,t.h*.42)){r={y:t.y,items:[]};rows.push(r)}r.items.push(t)}return rows.map(r=>{let cells=[],prev=null;for(let t of r.items.sort((a,b)=>a.x-b.x)){if(!prev||t.x-prev.x-prev.w>Math.max(9,t.h*.8))cells.push({x:t.x,text:t.text});else cells.at(-1).text+=' '+t.text;prev=t}return cells})}
 const headerRE=/^(?:nr\.?|lfd\.?\s*nr\.?|nummer|name|namen|vorname[n]?|nachname[n]?|familienname|schüler(?:innen)?|geschlecht|geburtsdatum|klasse|datum|alter|m\/w)$/i;
 function cleanCandidate(s){return s.replace(/^\s*\d{1,3}\s*[.)\-:]?\s*/,'').replace(/\s+\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}.*$/,'').replace(/\s+\d{1,2}:\d{2}.*$/,'').replace(/\s{2,}/g,' ').trim()}
 function plausibleName(s){return s.length>=2&&s.length<=100&&/^[\p{L}\p{M}][\p{L}\p{M}\s,.'’‐‑-]*$/u.test(s)&&!headerRE.test(s)&&!/(?:klassenliste|schülerliste|schuelerliste|schule|schuljahr|seite\s|stand\s|lehrkraft|klassenleitung|unterricht|anzahl|gesamt|geburtsdatum|sortierung|erstellt|gedruckt|unterschrift|vorname|nachname)/i.test(s)}
-function parsePdfRows(pages,order='auto'){let lines=[],raw=[],detectedOrder=null;for(let rows of pages){let firstX=null,lastX=null;for(let cells of rows){let rawLine=cells.map(c=>c.text).join('   ');raw.push(rawLine);let hdrF=cells.find(c=>/^vornamen?$/i.test(c.text)),hdrL=cells.find(c=>/^(nachnamen?|familienname|name)$/i.test(c.text));if(hdrF&&hdrL){firstX=hdrF.x;lastX=hdrL.x;detectedOrder='comma';continue}if(/\b(?:vorname|nachname|familienname)\b/i.test(rawLine)&&/\b(?:name|vorname|nachname|familienname)\b/i.test(rawLine)){if(/nachname.*vorname|name.*vorname/i.test(rawLine))detectedOrder='last';else if(/vorname.*nachname|vorname.*name/i.test(rawLine))detectedOrder='first';continue}let candidate='';if(firstX!==null&&lastX!==null){let f=cells.find(c=>Math.abs(c.x-firstX)<24),l=cells.find(c=>Math.abs(c.x-lastX)<24);if(f&&l&&f!==l)candidate=cleanCandidate(l.text)+', '+cleanCandidate(f.text)}if(!candidate){let clean=cells.map(c=>cleanCandidate(c.text)).filter(s=>s&&!headerRE.test(s)&&!/^\d+$/.test(s)&&!/^\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}$/.test(s)&&!/^[mwd]$/i.test(s));let nameCells=clean.filter(plausibleName);if(nameCells.length===0)continue;candidate=nameCells[0];if(nameCells.length>=2&&!candidate.includes(',')&&candidate.split(/\s+/).length<=2)candidate+=' '+nameCells[1];if(/^(?:klasse|jahrgang)\b/i.test(rawLine))continue}if(plausibleName(candidate))lines.push(candidate)}}return {lines,raw:raw.join('\n'),order:order==='auto'&&['first','last'].includes(detectedOrder)?detectedOrder:order}}
-$('classPdf').onchange=async()=>{let f=$('classPdf').files[0];if(!f)return;let el=$('classPdf');el.disabled=true;let doc;try{status('pdfStatus','PDF-Bibliothek laden und Dokument lokal auslesen …');let lib=await getPdfLibrary();doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,useSystemFonts:true}).promise;let pages=[];for(let i=1;i<=doc.numPages;i++){status('pdfStatus',`Seite ${i} von ${doc.numPages} auslesen …`);let p=await doc.getPage(i),t=await p.getTextContent();pages.push(rowsFromItems(t.items))}let result=parsePdfRows(pages,$('nameOrder').value);$('rawPdf').value=result.raw;$('rawDetails').hidden=false;if(!result.raw.trim())throw Error('Kein auslesbarer Text. Bei Scan-PDFs bitte zunächst eine Texterkennung durchführen oder die Liste manuell einfügen.');if(result.order!==$('nameOrder').value)$('nameOrder').value=result.order;$('classText').value=result.lines.join('\n');status('pdfStatus',`${result.lines.length} mögliche Namen gefunden. Bitte die Liste im Textfeld prüfen (Überschriften entfernen, fehlende Namen ergänzen) und anschließend „Liste übernehmen“ wählen.`,!result.lines.length)}catch(e){status('pdfStatus','PDF-Import nicht möglich: '+(e.message||'Unbekannter Fehler')+' Die Liste kann auch manuell eingefügt werden.',true)}finally{if(doc)try{await doc.destroy()}catch{}el.disabled=false;el.value=''}};
-// Full plans can be exported independently of room templates.
-$('save').onclick=()=>downloadJSON({kind:'sitzplan-full',version:4,view:ROOM_VIEW,showPhotos:$('showPhotos').checked,title:$('title').value,desks,students,connections,criteria:{mix:$('mix').checked,quiet:$('quiet').checked,front:$('front').checked}},$('title').value||'Sitzplan');
-$('load').onchange=async()=>{try{let f=$('load').files[0];if(!f)return;let o=JSON.parse(await f.text());if(![1,2,3,4].includes(o.version)||!validGeometry(o.desks)||!Array.isArray(o.students)||o.students.some(s=>!s||typeof s.name!=='string'||typeof s.id!=='string')||o.desks.some(d=>!Array.isArray(d.occupants)||d.occupants.length!==d.n))throw Error('Ungültiger Sitzplan');let map=new Map(),oldStudents=o.students;students=oldStudents.map(s=>{let k=makeStudent(s.name,['w','m','d','?'].includes(s.gender)?s.gender:'?',!!s.suggested);for(let x of ['talk','distract','front'])k[x]=!!s[x];k.photo=validPhoto(s.photo)?s.photo:'';map.set(s.id,k.id);return k});let used=new Set();desks=adaptView(o.desks,o.view).map(d=>({...newDesk(d.n,d.x,d.y),angle:Number(d.angle)||0,scale:clamp(Number(d.scale)||1,.25,1.4),occupants:d.occupants.map(id=>{let k=map.get(id);if(!k||used.has(k))return null;used.add(k);return k})}));connections=[];let paired=new Set();function addLoaded(type,ids){ids=[...new Set(ids.filter(Boolean))];if(type==='pair'&&(ids.length!==2||ids.some(i=>paired.has(i))))return;if(type==='group'&&ids.length<3)return;connections.push({id:uid(),type,ids});if(type==='pair')ids.forEach(i=>paired.add(i))}if(Array.isArray(o.connections)){for(let c of o.connections)if(c&&['pair','group'].includes(c.type)&&Array.isArray(c.ids))addLoaded(c.type,c.ids.map(id=>map.get(id)))}else{let groups=new Map();for(let s of oldStudents){for(let name of String(s.partners||'').split(/[,;]+/).map(norm).filter(Boolean)){let found=oldStudents.filter(k=>norm(k.name)===name);if(found.length===1)addLoaded('pair',[map.get(s.id),map.get(found[0].id)])}let g=norm(s.group);if(g){if(!groups.has(g))groups.set(g,[]);groups.get(g).push(map.get(s.id))}}for(let ids of groups.values())addLoaded('group',ids)}desks.forEach(within);$('title').value=String(o.title||'Sitzplan');$('showPhotos').checked=o.showPhotos!==false;for(let k of ['mix','quiet','front'])$(k).checked=o.criteria?.[k]!==false;selected=null;closeSeat();setMode('students');$('classText').value='';renderStudents();renderConnections();draw();reportAssignments('Plan geladen. ')}catch(e){status('assignmentStatus','Datei konnte nicht geladen werden: '+e.message,true)}finally{$('load').value=''}};
-refreshTemplates();renderConnections();draw();
+const numberedNameHeader=/^(?:(?:lfd\.?\s*)?nr\.?|nummer|#)\s+(?:name[n]?|nachname[n]?|familienname|vorname[n]?)(?=\s|$)/i;
+const numberedNamePrefix=/^(\d{1,3})(?:[.):\-]\s*|\s+|$)(.*)$/;
+const rosterMetadata=/^(?:klassenliste|schülerliste|schuelerliste|schule|schuljahr|seite|stand|klasse|jahrgang|lehrkraft|klassenleitung|unterricht|anzahl|gesamt(?:zahl)?|insgesamt|personen|datum|geburtsdatum|sortierung|erstellt|gedruckt|unterschrift|vorname|nachname)(?:\s*[:.]|$)/i;
+const numberedNameFooter=/^(?:anzahl|gesamtzahl|gesamt|insgesamt|summe|erstellt|gedruckt|stand|seite)(?:\s*[:.]|\s+|$)/i;
+function numberedNameCandidate(value){
+ return value.length>=2&&value.length<=100&&
+   /^[\p{L}\p{M}][\p{L}\p{M}\s,.'’‐‑-]*$/u.test(value)&&!headerRE.test(value)&&!rosterMetadata.test(value);
+}
+function parseNumberedNameTable(rows,expectNumbers=false){
+ const header=rows.findIndex(cells=>numberedNameHeader.test(cells.map(cell=>cell.text).join(' ')));
+ const headerCells=header>=0?rows[header]:[];
+ const givenHeader=headerCells.find(cell=>/^vornamen?$/i.test(cell.text));
+ const surnameHeader=headerCells.find(cell=>/^(nachnamen?|familienname|name)$/i.test(cell.text));
+ const candidates=[];
+ for(const cells of rows.slice(header+1)){
+   const first=cells[0];
+   if(!first)continue;
+   if(candidates.length&&numberedNameFooter.test(first.text))break;
+   const prefix=first.text.match(numberedNamePrefix);
+   if(!prefix||Number(prefix[1])===0)continue;
+   const remainder=prefix[2].trim();
+   if(remainder&&!/^\p{L}/u.test(remainder))continue;
+   const fields=[remainder,...cells.slice(1).map(cell=>cell.text)].filter(Boolean);
+   let name=cleanCandidate(fields[0]||'');
+   if(givenHeader&&surnameHeader){
+     const given=cells.slice(1).find(cell=>Math.abs(cell.x-givenHeader.x)<20);
+     const surname=cells.slice(1).find(cell=>Math.abs(cell.x-surnameHeader.x)<20);
+     if(given&&surname&&given!==surname)name=cleanCandidate(surname.text)+', '+cleanCandidate(given.text);
+   }
+   if(name.endsWith(',')&&fields[1])name+=' '+cleanCandidate(fields[1]);
+   name=name.normalize('NFC').replace(/\s*,\s*/g,', ').trim();
+   if(name.endsWith(',')||!numberedNameCandidate(name))continue;
+   candidates.push({name,x:first.x});
+ }
+ if(headerCells.length){
+   // The number may be right-aligned, so allow for different digit widths.
+   return candidates.filter(candidate=>Math.abs(candidate.x-headerCells[0].x)<=22).map(candidate=>candidate.name);
+ }
+ const likelyNames=candidates.filter(candidate=>/\s/.test(candidate.name));
+ let bestColumn=[];
+ for(const {x} of likelyNames){
+   const column=likelyNames.filter(candidate=>Math.abs(candidate.x-x)<=16);
+   if(column.length>bestColumn.length)bestColumn=column;
+ }
+ if(bestColumn.length>=2||expectNumbers||bestColumn[0]?.name.includes(',')){
+   return bestColumn.map(candidate=>candidate.name);
+ }
+ return null;
+}
+function parsePdfRows(pages,order='auto'){
+ const numberedPages=pages.map(rows=>parseNumberedNameTable(rows));
+ if(numberedPages.some(names=>names!==null)){
+   const totals=new Set();
+   for(const rows of pages)for(const cells of rows){
+     const text=cells.map(cell=>cell.text).join(' ');
+     const total=text.match(/^(?:insgesamt|gesamt(?:zahl)?)\s*[:.]?\s*(\d{1,3})(?:\s+(?:kinder|schüler(?:innen)?))?$/i);
+     if(total)totals.add(Number(total[1]));
+   }
+   return {
+     lines:pages.flatMap((rows,i)=>numberedPages[i]||parseNumberedNameTable(rows,true)),
+     raw:'',order,numbered:true,expectedCount:totals.size===1?[...totals][0]:null
+   };
+ }
+ const lines=[],raw=[];
+ let detectedOrder=null;
+ for(const rows of pages){
+   raw.push(...rows.map(cells=>cells.map(cell=>cell.text).join('   ')));
+   let firstX=null,lastX=null;
+   for(const cells of rows){
+     const rawLine=cells.map(c=>c.text).join('   ');
+     const givenHeader=cells.find(c=>/^vornamen?$/i.test(c.text));
+     const surnameHeader=cells.find(c=>/^(nachnamen?|familienname|name)$/i.test(c.text));
+     if(givenHeader&&surnameHeader){
+       firstX=givenHeader.x;
+       lastX=surnameHeader.x;
+       detectedOrder='comma';
+       continue;
+     }
+     if(/\b(?:vorname|nachname|familienname)\b/i.test(rawLine)){
+       if(/nachname.*vorname|name.*vorname/i.test(rawLine))detectedOrder='last';
+       else if(/vorname.*nachname|vorname.*name/i.test(rawLine))detectedOrder='first';
+       continue;
+     }
+     let candidate='';
+     if(firstX!==null&&lastX!==null){
+       const given=cells.find(c=>Math.abs(c.x-firstX)<24);
+       const surname=cells.find(c=>Math.abs(c.x-lastX)<24);
+       if(given&&surname&&given!==surname)candidate=cleanCandidate(surname.text)+', '+cleanCandidate(given.text);
+     }
+     if(!candidate){
+       if(/^(?:klasse|jahrgang)\b/i.test(rawLine))continue;
+       const nameCells=cells.map(c=>cleanCandidate(c.text)).filter(text=>plausibleName(text)&&!/^[mwd]$/i.test(text));
+       if(!nameCells.length)continue;
+       candidate=nameCells[0];
+       if(nameCells.length>=2&&!candidate.includes(',')&&candidate.split(/\s+/).length<=2)candidate+=' '+nameCells[1];
+     }
+     if(plausibleName(candidate))lines.push(candidate);
+   }
+ }
+ return {lines,raw:raw.join('\n'),order:order==='auto'&&['first','last'].includes(detectedOrder)?detectedOrder:order};
+}
+$('pdfChoose').onclick=()=>$('classPdf').click();
+$('classPdf').onchange=async()=>{
+ const input=$('classPdf'),file=input.files[0];
+ if(!file)return;
+ input.disabled=true;
+ $('pdfChoose').disabled=true;
+ $('import').disabled=true;
+ $('rawPdf').value='';
+ $('rawDetails').hidden=true;
+ $('rawDetails').open=false;
+ let doc,worker;
+ const pages=[];
+ const order=$('nameOrder').value;
+ let ocrPages=0,numberedDocument=false;
+ try{
+   status('pdfStatus','PDF-Bibliothek laden und Dokument lokal auslesen …');
+   const library=await getPdfLibrary();
+   doc=await library.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,useSystemFonts:true}).promise;
+   for(let i=1;i<=doc.numPages;i++){
+     status('pdfStatus',`Seite ${i} von ${doc.numPages} auslesen …`);
+     const page=await doc.getPage(i);
+     const {items}=await page.getTextContent();
+     let rows=rowsFromItems(items);
+     const names=numberedDocument?parseNumberedNameTable(rows,true):parsePdfRows([rows],order).lines;
+     if(!names.length){
+       status('pdfStatus',`Texterkennung auf Seite ${i} von ${doc.numPages} läuft …`);
+       worker??=await startOcrWorker();
+       const recognized=await readOcrPage(page,worker);
+       if(recognized.length)rows=recognized;
+       ocrPages++;
+     }
+     if(!numberedDocument)numberedDocument=parseNumberedNameTable(rows)!==null;
+     pages.push(rows);
+   }
+   const result=parsePdfRows(pages,order);
+   $('rawPdf').value=result.raw;
+   $('rawDetails').hidden=!result.raw;
+   if(!result.lines.length)throw Error(result.numbered?'Keine nummerierten Namenszeilen erkannt.':'Keine Namenszeilen erkannt.');
+   const method=ocrPages?` (Texterkennung auf ${ocrPages===1?'einer Seite':ocrPages+' Seiten'})`:'';
+   const count=result.lines.length===1?'1 möglicher Name':result.lines.length+' mögliche Namen';
+   const countMismatch=result.expectedCount!=null&&result.expectedCount!==result.lines.length;
+   const totalWarning=countMismatch?` Die PDF nennt insgesamt ${result.expectedCount}. Bitte die Liste mit der PDF abgleichen.`:'';
+   status('pdfStatus',`${count} gefunden${method}.`);
+   openNameReview({
+     students:result.lines.map(name=>makeStudent(name,guessGender(name,result.order),true)),
+     order:result.order,note:`${count} gefunden${method}.${totalWarning}`,warn:countMismatch
+   });
+ }catch(error){
+   status('pdfStatus','PDF-Import nicht möglich: '+(error.message||String(error))+' Die Liste kann auch manuell eingefügt werden.',true);
+ }finally{
+   if(worker)await worker.terminate().catch(()=>{});
+   if(doc)await doc.destroy().catch(()=>{});
+   input.value='';
+   input.disabled=false;
+   $('pdfChoose').disabled=false;
+   $('import').disabled=false;
+ }
+};
+const PLAN_DB='paukerbude-sitzplaene';
+let planDatabase;
+let activePlan=null;
+let savedSnapshot='';
+let adoptedRosterText='';
+let overviewRequest=0;
+
+function openPlanDatabase(){
+ if(!planDatabase){
+   planDatabase=new Promise((resolve,reject)=>{
+     const request=indexedDB.open(PLAN_DB,1);
+     request.onupgradeneeded=()=>{
+       request.result.createObjectStore('plans',{keyPath:'key'});
+       request.result.createObjectStore('overview',{keyPath:'key'});
+     };
+     request.onerror=()=>reject(request.error);
+     request.onsuccess=()=>{
+       const database=request.result;
+       database.onversionchange=()=>{
+         database.close();
+         planDatabase=null;
+       };
+       resolve(database);
+     };
+   }).catch(error=>{
+     planDatabase=null;
+     throw error;
+   });
+ }
+ return planDatabase;
+}
+async function readPlanRecord(store,key){
+ const database=await openPlanDatabase();
+ return new Promise((resolve,reject)=>{
+   const records=database.transaction(store).objectStore(store);
+   const request=key===undefined?records.getAll():records.get(key);
+   request.onsuccess=()=>resolve(request.result);
+   request.onerror=()=>reject(request.error);
+ });
+}
+async function writeClassPlan(className,snapshot){
+ const database=await openPlanDatabase();
+ const key=norm(className);
+ const revision=crypto.randomUUID?.()||Date.now()+'-'+Math.random();
+ const record={key,revision,plan:snapshot};
+ const summary={
+   key,className,desks:snapshot.desks.map(({n,x,y,angle,scale})=>({n,x,y,angle,scale})),
+   children:snapshot.students.filter(student=>student.name.trim()).length
+ };
+ return new Promise((resolve,reject)=>{
+   const transaction=database.transaction(['plans','overview'],'readwrite');
+   const plans=transaction.objectStore('plans');
+   let saved=false;
+   const lookup=plans.get(key);
+   lookup.onsuccess=()=>{
+     const existing=lookup.result;
+     if(existing&&(activePlan?.key!==key||activePlan.revision!==existing.revision)){
+       if(!confirm('Den vorhandenen Sitzplan für „'+className+'“ ersetzen?'))return;
+     }
+     plans.put(record);
+     transaction.objectStore('overview').put(summary);
+     saved=true;
+   };
+   transaction.oncomplete=()=>resolve(saved?{key,revision}:null);
+   transaction.onabort=()=>reject(transaction.error||Error('Der Speichervorgang wurde abgebrochen.'));
+ });
+}
+function planSnapshot(){
+ const rosterDraft=$('classText').value;
+ return {
+   kind:'sitzplan-full',version:4,view:ROOM_VIEW,className:$('className').value.trim(),
+   showPhotos:$('showPhotos').checked,title:$('title').value,desks,students,connections,
+   criteria:{mix:$('mix').checked,quiet:$('quiet').checked,front:$('front').checked},
+   ...(rosterDraft!==adoptedRosterText&&rosterDraft.trim()?{rosterDraft,nameOrder:$('nameOrder').value}:{})
+ };
+}
+function validatePlan(plan){
+ if(!plan||![1,2,3,4].includes(plan.version)||!validGeometry(plan.desks)||
+    !Array.isArray(plan.students)||plan.students.some(student=>!student||typeof student.name!=='string'||typeof student.id!=='string')||
+    plan.desks.some(desk=>!Array.isArray(desk.occupants)||desk.occupants.length!==desk.n)){
+   throw Error('Ungültiger Sitzplan');
+ }
+}
+function restorePlan(plan){
+ const ids=new Map();
+ students=plan.students.map(student=>{
+   const gender=['w','m','d','?'].includes(student.gender)?student.gender:'?';
+   const child=makeStudent(student.name,gender,!!student.suggested);
+   for(const flag of ['talk','distract','front'])child[flag]=!!student[flag];
+   child.photo=validPhoto(student.photo)?student.photo:'';
+   ids.set(student.id,child.id);
+   return child;
+ });
+ const usedSeats=new Set();
+ desks=adaptView(plan.desks,plan.view).map(source=>{
+   const desk={
+     ...newDesk(source.n,source.x,source.y),
+     angle:Number(source.angle)||0,scale:clamp(Number(source.scale)||1,.25,1.4)
+   };
+   desk.occupants=source.occupants.map(id=>{
+     const child=ids.get(id);
+     if(!child||usedSeats.has(child))return null;
+     usedSeats.add(child);
+     return child;
+   });
+   desk.fixed=desk.occupants.map((id,i)=>!!id&&Array.isArray(source.fixed)&&source.fixed[i]===true);
+   within(desk);
+   return desk;
+ });
+ connections=[];
+ const paired=new Set();
+ function loadConnection(type,children){
+   const members=[...new Set(children.filter(Boolean))];
+   if(type==='group'?members.length<3:members.length!==2)return;
+   if(type==='pair'&&members.some(id=>paired.has(id)))return;
+   if(type==='apart'&&connections.some(rule=>rule.type==='apart'&&rule.ids.every(id=>members.includes(id))))return;
+   connections.push({id:uid(),type,ids:members});
+   if(type==='pair')members.forEach(id=>paired.add(id));
+ }
+ if(Array.isArray(plan.connections)){
+   for(const rule of plan.connections){
+     if(rule&&['pair','group','apart'].includes(rule.type)&&Array.isArray(rule.ids)){
+       loadConnection(rule.type,rule.ids.map(id=>ids.get(id)));
+     }
+   }
+ }else{
+   const groups=new Map();
+   for(const student of plan.students){
+     for(const partner of String(student.partners||'').split(/[,;]+/).map(norm).filter(Boolean)){
+       const candidates=plan.students.filter(child=>norm(child.name)===partner);
+       if(candidates.length===1)loadConnection('pair',[ids.get(student.id),ids.get(candidates[0].id)]);
+     }
+     const group=norm(student.group);
+     if(group){
+       if(!groups.has(group))groups.set(group,[]);
+       groups.get(group).push(ids.get(student.id));
+     }
+   }
+   for(const members of groups.values())loadConnection('group',members);
+ }
+ $('title').value=String(plan.title||'Sitzplan');
+ $('className').value=typeof plan.className==='string'?plan.className.slice(0,80):'';
+ $('showPhotos').checked=plan.showPhotos!==false;
+ $('classText').value=typeof plan.rosterDraft==='string'?plan.rosterDraft:'';
+ adoptedRosterText='';
+ $('nameOrder').value=['first','last'].includes(plan.nameOrder)?plan.nameOrder:'auto';
+ for(const flag of ['mix','quiet','front'])$(flag).checked=plan.criteria?.[flag]!==false;
+}
+function showEditor(plan,record=null){
+ if(plan)validatePlan(plan);
+ restorePlan(plan||{desks:[],students:[],view:ROOM_VIEW});
+ activePlan=record;
+ openedPlanFile=Boolean(plan&&!record);
+ selected=null;
+ lastTap=null;
+ cleanupDrag();
+ closeSeat();
+ setMode(plan?'students':'tables');
+ $('editorTitle').textContent=$('className').value||'Sitzplan bearbeiten';
+ $('rawDetails').hidden=true;
+ $('rawDetails').open=false;
+ $('rawPdf').value='';
+ for(const id of ['pdfStatus','classStatus','classPlanStatus','assignmentStatus','templateStatus'])status(id,'');
+ $('overview').hidden=true;
+ $('editor').hidden=false;
+ renderStudents();
+ renderConnections();
+ draw();
+ if(plan)reportAssignments('Plan geladen. ');
+ savedSnapshot=JSON.stringify(planSnapshot());
+ updateSaveState();
+ document.querySelector('.workspace').scrollTop=0;
+ setPlanZoom(false);
+ window.scrollTo(0,0);
+ $('editorTitle').focus({preventScroll:true});
+}
+let saveStateTimer;
+let openedPlanFile=false;
+function hasUnsavedChanges(){
+ return !$('editor').hidden&&savedSnapshot!==JSON.stringify(planSnapshot());
+}
+function updateSaveState(){
+ if($('editor').hidden)return;
+ const hasChanges=hasUnsavedChanges();
+ const state=$('saveState');
+ state.dataset.dirty=String(hasChanges);
+ const text=hasChanges?'Ungespeicherte Änderungen':activePlan?'Gespeichert':openedPlanFile?'Plandatei geöffnet':'Neuer Entwurf';
+ if(state.textContent!==text)state.textContent=text;
+}
+function scheduleSaveState(){
+ if(saveStateTimer)return;
+ saveStateTimer=setTimeout(()=>{
+   saveStateTimer=null;
+   updateSaveState();
+ },100);
+}
+$('editor').addEventListener('input',scheduleSaveState);
+$('editor').addEventListener('change',scheduleSaveState);
+window.addEventListener('beforeunload',event=>{
+ if(!hasUnsavedChanges())return;
+ event.preventDefault();
+ event.returnValue='';
+});
+function allowLeavingEditor(){
+ return !hasUnsavedChanges()||confirm('Ungespeicherte Änderungen verwerfen?');
+}
+async function renderOverview(){
+ const requestId=++overviewRequest;
+ const cards=$('planCards');
+ cards.replaceChildren();
+ $('emptyOverview').hidden=true;
+ status('overviewStatus','');
+ try{
+   const records=await readPlanRecord('overview');
+   if(requestId!==overviewRequest)return;
+   records.sort((a,b)=>a.className.localeCompare(b.className,'de',{numeric:true}));
+   for(const record of records){
+     const card=document.createElement('button');
+     card.type='button';
+     card.className='plan-card';
+     const name=document.createElement('strong');
+     name.textContent=record.className;
+     const detail=document.createElement('small');
+     const seats=record.desks.reduce((total,desk)=>total+desk.n,0);
+     detail.textContent=seats+(seats===1?' Platz':' Plätze')+' · '+record.children+(record.children===1?' Kind':' Kinder');
+     card.append(layoutPreview(record.desks),name,detail);
+     card.onclick=async()=>{
+       card.disabled=true;
+       try{
+         const stored=await readPlanRecord('plans',record.key);
+         if(!stored)throw Error('Sitzplan nicht gefunden.');
+         if(requestId===overviewRequest&&!$('overview').hidden)showEditor(stored.plan,{key:stored.key,revision:stored.revision});
+       }catch{
+         status('overviewStatus','Der Sitzplan konnte nicht geöffnet werden.',true);
+       }finally{
+         card.disabled=false;
+       }
+     };
+     cards.append(card);
+   }
+   $('emptyOverview').hidden=records.length!==0;
+ }catch{
+   if(requestId===overviewRequest)status('overviewStatus','Die gespeicherten Sitzpläne konnten in diesem Browser nicht geladen werden.',true);
+ }
+}
+$('newPlan').onclick=()=>showEditor(null);
+$('backToOverview').onclick=()=>{
+ if($('classPdf').disabled){
+   status('classPlanStatus','Bitte warte, bis die PDF fertig eingelesen ist.',true);
+   return;
+ }
+ if(!allowLeavingEditor())return;
+ $('editor').hidden=true;
+ $('overview').hidden=false;
+ renderOverview();
+ window.scrollTo(0,0);
+ $('overviewTitle').focus({preventScroll:true});
+};
+$('quickSave').onclick=()=>{
+ if($('saveClassPlan').disabled)return;
+ const name=$('className');
+ if(!name.value.trim()){
+   status('classPlanStatus','Bitte einen Klassennamen eingeben.',true);
+   jumpInEditor('className');
+   name.reportValidity();
+   return;
+ }
+ $('saveClassForm').requestSubmit();
+};
+$('saveClassForm').onsubmit=async event=>{
+ event.preventDefault();
+ const name=$('className').value.trim().replace(/\s+/g,' ');
+ if(!name){
+   status('classPlanStatus','Bitte einen Klassennamen eingeben.',true);
+   $('className').focus();
+   return;
+ }
+ if($('classPdf').disabled){
+   status('classPlanStatus','Bitte warte, bis die PDF fertig eingelesen ist.',true);
+   return;
+ }
+ $('className').value=name;
+ const snapshot=JSON.stringify(planSnapshot());
+ const save=$('saveClassPlan'),back=$('backToOverview');
+ save.disabled=true;
+ $('quickSave').disabled=true;
+ back.disabled=true;
+ $('loadEditorPlan').disabled=true;
+ status('classPlanStatus','');
+ try{
+   const stored=await writeClassPlan(name,JSON.parse(snapshot));
+   if(!stored)return;
+   activePlan=stored;
+   savedSnapshot=snapshot;
+   updateSaveState();
+   $('editorTitle').textContent=name;
+   status('classPlanStatus','„'+name+'“ wurde in der Übersicht gespeichert.');
+ }catch{
+   status('classPlanStatus','Der Sitzplan konnte nicht im Browser gespeichert werden. Du kannst ihn als Datei sichern.',true);
+   jumpInEditor('className');
+ }finally{
+   save.disabled=false;
+   $('quickSave').disabled=false;
+   back.disabled=false;
+   $('loadEditorPlan').disabled=false;
+ }
+};
+$('save').onclick=()=>{
+ const snapshot=planSnapshot();
+ downloadJSON(snapshot,snapshot.className||snapshot.title||'Sitzplan');
+};
+$('openPlanFile').onclick=()=>$('load').click();
+$('loadEditorPlan').onclick=()=>{
+ if(!$('classPdf').disabled)$('load').click();
+ else status('classPlanStatus','Bitte warte, bis die PDF fertig eingelesen ist.',true);
+};
+$('load').onchange=async()=>{
+ const input=$('load'),file=input.files[0];
+ if(!file)return;
+ const fromOverview=$('overview').hidden===false;
+ $('openPlanFile').disabled=true;
+ $('loadEditorPlan').disabled=true;
+ $('backToOverview').disabled=true;
+ $('newPlan').disabled=true;
+ $('saveClassPlan').disabled=true;
+ $('quickSave').disabled=true;
+ try{
+   const contents=JSON.parse(await file.text());
+   validatePlan(contents);
+   if(allowLeavingEditor())showEditor(contents);
+ }catch(error){
+   status(fromOverview?'overviewStatus':'assignmentStatus','Datei konnte nicht geladen werden: '+error.message,true);
+ }finally{
+   input.value='';
+   for(const id of ['openPlanFile','loadEditorPlan','backToOverview','newPlan','saveClassPlan','quickSave'])$(id).disabled=false;
+ }
+};
+function showBrandName(){
+ $('brandLogoFrame').hidden=true;
+ $('brandName').hidden=false;
+}
+$('brandLogo').onerror=showBrandName;
+if($('brandLogo').complete&&!$('brandLogo').naturalWidth)showBrandName();
+refreshTemplates();
+renderOverview();
 
 </script></body></html>
